@@ -1,0 +1,2849 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE compagnia [
+  <!ELEMENT compagnia (infoCompagnia, persone, tecnica, strumentiMusicali?, spettacoli)>
+  <!ATTLIST compagnia
+            id ID #REQUIRED
+            xmlns:cirCont CDATA #IMPLIED>
+  <!-- Info compagnia -->
+  <!ELEMENT infoCompagnia (anagrafica, sede?, contatti, presenzaOnline?)>
+  <!ELEMENT anagrafica (nome, annoFondazione?, codiceFiscale?, partitaIva?, cognome?, soprannome?, dataDiNascita?, luogoDiNascita?, inAttivita?, paginaWeb*)>
+  <!ELEMENT nome (#PCDATA)>
+  <!ELEMENT annoFondazione (#PCDATA)>
+  <!ELEMENT codiceFiscale (#PCDATA)>
+  <!ELEMENT partitaIva (#PCDATA)>
+  <!ELEMENT cognome (#PCDATA)>
+  <!ELEMENT soprannome (#PCDATA)>
+  <!ELEMENT dataDiNascita (#PCDATA)>
+  <!ELEMENT luogoDiNascita (citta, nazione)>
+  <!ELEMENT citta (#PCDATA)>
+  <!ELEMENT nazione (#PCDATA)>
+  <!ELEMENT inAttivita (#PCDATA)>
+  <!ELEMENT paginaWeb (#PCDATA)>
+
+  <!ELEMENT sede (indirizzo, citta, comune, provincia, nazione)>
+  <!ELEMENT indirizzo (via, numeroCivico, cap)>
+  <!ELEMENT via (#PCDATA)>
+  <!ELEMENT numeroCivico (#PCDATA)>
+  <!ELEMENT cap (#PCDATA)>
+  <!ELEMENT comune (#PCDATA)>
+  <!ELEMENT provincia (#PCDATA)>
+
+  <!ELEMENT contatti (email?, telefono?)>
+  <!ELEMENT email (#PCDATA)>
+  <!ELEMENT telefono (prefisso, numero)>
+  <!ELEMENT prefisso (#PCDATA)>
+  <!ELEMENT numero (#PCDATA)>
+
+  <!ELEMENT presenzaOnline (sitoWeb*, socialMedia*)>
+  <!ELEMENT sitoWeb (#PCDATA)>
+  <!ELEMENT socialMedia (instagram?, facebook?, youTube?)>
+  <!ELEMENT instagram (#PCDATA)>
+  <!ELEMENT facebook (#PCDATA)>
+  <!ELEMENT youTube (#PCDATA)>
+
+  <!-- Persone -->
+  <!ELEMENT persone (persona+)>
+  <!ELEMENT persona (anagrafica, formazioniArtistiche?, licenzeDiGuida?, ruoli?, altreCompetenze?, altreAffiliazioni?)>
+  <!ATTLIST persona id ID #REQUIRED>
+
+  <!ELEMENT formazioniArtistiche (formazione*)>
+  <!ELEMENT formazione (livelloIstruzione?, annoConseguimento?, scuola?, corso?, nazione?, tipoFormazione*)>
+  <!ELEMENT livelloIstruzione (#PCDATA)>
+  <!ELEMENT annoConseguimento (#PCDATA)>
+  <!ELEMENT scuola (#PCDATA)>
+  <!ELEMENT corso (#PCDATA)>
+  <!ELEMENT tipoFormazione (#PCDATA)>
+
+  <!ELEMENT licenzeDiGuida (patente*)>
+  <!ELEMENT patente (tipoPatente, attiva)>
+  <!ELEMENT tipoPatente (#PCDATA)>
+  <!ELEMENT attiva (#PCDATA)>
+
+  <!ELEMENT ruoli (ruolo+)>
+  <!ELEMENT ruolo (professione, (specialita | mansioni | usoStrumentiMusicali)+)>
+  <!ATTLIST ruolo classificazione CDATA #IMPLIED>
+  <!ELEMENT professione (#PCDATA)>
+
+  <!ELEMENT specialita (tipoSpecialita+, attrezzi?)>
+  <!ELEMENT tipoSpecialita (#PCDATA)>
+  <!ELEMENT attrezzi (tipoAttrezzo+)>
+  <!ELEMENT tipoAttrezzo (#PCDATA)>
+
+  <!ELEMENT mansioni (mansione+)>
+  <!ELEMENT mansione (#PCDATA)>
+
+  <!ELEMENT usoStrumentiMusicali (tipoStrumentoMusicale+ | strumentoMusicaleRef+)>
+  <!ELEMENT tipoStrumentoMusicale (#PCDATA)>
+  <!ELEMENT strumentoMusicaleRef EMPTY>
+  <!ATTLIST strumentoMusicaleRef ref IDREF #REQUIRED>
+
+  <!ELEMENT altreCompetenze (lingue?, attestati?, competenza*)>
+  <!ELEMENT lingue (lingua+)>
+  <!ELEMENT lingua (tipoLingua, livelloConoscenza?, (modalitaApprendimento | tipoModalitaApprendimento*)?)>
+  <!ELEMENT tipoLingua (#PCDATA)>
+  <!ELEMENT livelloConoscenza (#PCDATA)>
+  <!ELEMENT modalitaApprendimento (tipoModalitaApprendimento+)>
+  <!ELEMENT tipoModalitaApprendimento (#PCDATA)>
+
+  <!ELEMENT attestati (attestato+)>
+  <!ELEMENT attestato (tipoAttestato, annoConseguimento?, attivo?)>
+  <!ELEMENT tipoAttestato (#PCDATA)>
+
+  <!ELEMENT competenza (tipoCompetenza, strumentoMusicale?, descrizione?)>
+  <!ELEMENT tipoCompetenza (#PCDATA)>
+  <!ELEMENT strumentoMusicale (#PCDATA)>
+  <!ELEMENT descrizione (#PCDATA)>
+
+  <!ELEMENT altreAffiliazioni (gruppi?)>
+  <!ELEMENT gruppi (gruppo+)>
+  <!ELEMENT gruppo (tipoGruppo, nome)>
+  <!ELEMENT tipoGruppo (#PCDATA)>
+  <!ELEMENT nome (#PCDATA)>
+
+  <!-- Area tecnica: strutture, impianti, effetti, scenografia, attrezzi -->
+  <!ELEMENT tecnica (strutture?, impianti?, effetti?, scenografia?, attrezzi?)>
+
+  <!ELEMENT strutture (struttura*)>
+  <!ELEMENT struttura (datiGenerali, componenti?)>
+  <!ATTLIST struttura id ID #REQUIRED>
+  <!ELEMENT datiGenerali (tipo, nome, annoProduzione?, annoAcquisto?, altriProprietari?, certificazioni?, numeroPosti?, usciteEmergenza?, colori?, formaPianta?, dimensioni?, riscaldamento?, montaggio?, smontaggioTotale?)>
+  <!ELEMENT tipo (#PCDATA)>
+  <!ELEMENT annoProduzione (#PCDATA)>
+  <!ELEMENT annoAcquisto (#PCDATA)>
+  <!ELEMENT altriProprietari (exProprietario+)>
+  <!ELEMENT exProprietario (nome, nazionalita)>
+  <!ELEMENT nazionalita (#PCDATA)>
+  <!ELEMENT certificazioni (certificazione+)>
+  <!ELEMENT certificazione (tipoDocumento, validità)>
+  <!ATTLIST certificazione tipo CDATA #IMPLIED>
+  <!ELEMENT tipoDocumento (#PCDATA)>
+  <!ELEMENT validità (#PCDATA)>
+  <!ELEMENT numeroPosti (#PCDATA)>
+  <!ELEMENT usciteEmergenza (quantita, coloreSfondo, illuminazione)>
+  <!ELEMENT quantita (#PCDATA)>
+  <!ELEMENT coloreSfondo (#PCDATA)>
+  <!ELEMENT illuminazione (#PCDATA)>
+  <!ELEMENT colori (colore+)>
+  <!ELEMENT colore (#PCDATA)>
+  <!ELEMENT formaPianta (#PCDATA)>
+  <!ELEMENT dimensioni ANY>
+  <!ATTLIST dimensioni unita CDATA #IMPLIED>
+  <!ELEMENT riscaldamento (#PCDATA)>
+  <!ELEMENT montaggio (durata?, fase+)>
+  <!ELEMENT durata (#PCDATA)>
+  <!ATTLIST durata unita CDATA #IMPLIED>
+  <!ELEMENT fase (ordine, attivita)>
+  <!ELEMENT ordine (#PCDATA)>
+  <!ELEMENT attivita (#PCDATA)>
+  <!ELEMENT smontaggioTotale (durata)>
+
+  <!ELEMENT componenti ANY>
+
+  <!ELEMENT impianti (impiantoAudio* , impiantoLuci*)>
+  <!ELEMENT impiantoAudio ANY>
+  <!ATTLIST impiantoAudio id ID #REQUIRED>
+  <!ELEMENT impiantoLuci ANY>
+  <!ATTLIST impiantoLuci id ID #REQUIRED>
+
+  <!ELEMENT effetti (apparecchio*)>
+  <!ELEMENT apparecchio (nome, tipo, marca?, modello?)>
+  <!ELEMENT marca (#PCDATA)>
+  <!ELEMENT modello (#PCDATA)>
+
+  <!ELEMENT scenografia (oggettoDiScena*)>
+  <!ELEMENT oggettoDiScena (((nome,tipo)|(tipo,nome)), materiali?, dimensioni?, uso?)>
+  <!ATTLIST oggettoDiScena id ID #REQUIRED>
+  <!ELEMENT materiali (materiale+)>
+  <!ELEMENT materiale (#PCDATA)>
+  <!ELEMENT uso (#PCDATA)>
+
+  <!ELEMENT attrezzi (attrezzo*)>
+  <!ELEMENT attrezzo (nomeAttrezzo, materiali?, dimensioni?)>
+  <!ATTLIST attrezzo id ID #REQUIRED>
+  <!ELEMENT nomeAttrezzo (#PCDATA)>
+
+  <!-- Strumenti musicali a catalogo -->
+  <!ELEMENT strumentiMusicali (strumento+)>
+  <!ELEMENT strumento (nome, tipoStrumento, proprieta)>
+  <!ATTLIST strumento id ID #REQUIRED>
+  <!ELEMENT proprieta (#PCDATA)>
+
+  <!-- Spettacoli e riferimenti -->
+  <!ELEMENT spettacoli (spettacolo+)>
+  <!ELEMENT spettacolo (nome, descrizione?, periodoProduzione?, attivo?, numeroRepliche?, durata?, disciplineCircensi?, partecipazioni?, usoStrutture*, usoImpianti*, impiegoOggettidiScena*)>
+  <!ATTLIST spettacolo id ID #REQUIRED
+            lang CDATA #IMPLIED>
+  <!ELEMENT periodoProduzione (da, a)>
+  <!ELEMENT periodoPresenza (da, a)>
+  <!ATTLIST periodoPresenza unita CDATA #IMPLIED>
+  <!ELEMENT da (#PCDATA)>
+  <!ELEMENT a (#PCDATA)>
+
+  <!ELEMENT attivo (#PCDATA)>
+
+  <!ELEMENT numeroRepliche (#PCDATA)>
+
+  <!ELEMENT durata (#PCDATA)>
+  <!ATTLIST durata unita CDATA #IMPLIED>
+
+
+  <!ELEMENT disciplineCircensi (tipoDisciplina+)>
+  <!ELEMENT tipoDisciplina (#PCDATA)>
+
+  <!ELEMENT partecipazioni (partecipazione+)>
+  <!ELEMENT partecipazione (personaRef, ruoloScenico?, ruoloTecnico?, personaggioScenico?, usoStrumentiMusicali, usoImpianti?, usoAttrezzi?, periodoPresenza?)>
+  <!ELEMENT personaRef EMPTY>
+  <!ATTLIST personaRef ref IDREF #REQUIRED>
+  <!ELEMENT ruoloScenico (#PCDATA)>
+  <!ELEMENT personaggioScenico (#PCDATA)>
+  <!ELEMENT ruoloTecnico (#PCDATA)>
+
+  <!ELEMENT usoStrutture (strutturaRef+)>
+  <!ELEMENT strutturaRef EMPTY>
+  <!ATTLIST strutturaRef ref IDREF #REQUIRED>
+
+  <!ELEMENT usoImpianti (impiantoRef+)>
+  <!ELEMENT impiantoRef EMPTY>
+  <!ATTLIST impiantoRef ref IDREF #REQUIRED>
+
+  <!ELEMENT usoAttrezzi (attrezzoRef+)>
+  <!ELEMENT attrezzoRef EMPTY>
+  <!ATTLIST attrezzoRef ref IDREF #REQUIRED>
+
+  <!ELEMENT impiegoOggettidiScena (oggettoDiScenaRef+ | oggettoRef+)>
+  <!ELEMENT oggettoDiScenaRef EMPTY>
+  <!ATTLIST oggettoDiScenaRef ref IDREF #REQUIRED>
+  <!ELEMENT oggettoRef EMPTY>
+  <!ATTLIST oggettoRef ref IDREF #REQUIRED>
+]>
+
+<compagnia id="magdaClan" xmlns:cirCont="http://www.example.org/circoContemporaneoCompagnia">
+  <infoCompagnia>
+    <anagrafica>
+      <nome>MagdaClan</nome>
+      <annoFondazione>2009</annoFondazione>
+      <codiceFiscale>11074260016</codiceFiscale>
+      <partitaIva>11074260016</partitaIva>
+    </anagrafica>
+    <sede>
+      <indirizzo>
+        <via>Lungo Dora Napoli</via>
+        <numeroCivico>84</numeroCivico>
+        <cap>10152</cap>
+      </indirizzo>
+      <citta>Torino</citta>
+      <comune>Torino</comune>
+      <provincia>TO</provincia>
+      <nazione>Italia</nazione>
+    </sede>
+    <contatti>
+        <email>info@magdaclan.com</email>
+        <telefono>
+          <prefisso>+39</prefisso>
+          <numero>3311388336</numero> 
+        </telefono>
+    </contatti>
+    <presenzaOnline>
+      <sitoWeb>https://magdaclan.com/</sitoWeb>
+      <socialMedia>
+        <instagram>https://www.instagram.com/magdaclancirco/?hl=it</instagram>
+        <facebook>https://www.facebook.com/magdaclancirco</facebook>
+        <youTube>https://www.facebook.com/magdaclancirco</youTube>
+      </socialMedia>
+    </presenzaOnline>
+  </infoCompagnia>
+  <persone>
+    <persona id="giulio_lanfranco">
+      <anagrafica>
+        <nome>Giulio</nome>
+        <cognome>Lanfranco</cognome>
+        <dataDiNascita>1988/12/12</dataDiNascita>
+        <luogoDiNascita>
+          <citta>Torino</citta>
+          <nazione>IT</nazione>
+        </luogoDiNascita>
+        <inAttivita>true</inAttivita>
+        <paginaWeb>https://magdaclan.com/artista/giulio-lanfranco/</paginaWeb>
+      </anagrafica>
+      <formazioniArtistiche>
+        <formazione>
+          <livelloIstruzione>diploma</livelloIstruzione>
+          <annoConseguimento>2010</annoConseguimento>
+          <scuola>FLIC</scuola>
+          <corso>acrobazia</corso>
+          <nazione>IT</nazione>
+        </formazione>
+        <formazione>
+          <livelloIstruzione>diploma</livelloIstruzione>
+          <annoConseguimento>2015</annoConseguimento>
+          <scuola>École de Cirque de Bruxelles</scuola>
+          <corso>funambolismo</corso>
+          <nazione>BE</nazione>
+        </formazione>
+      </formazioniArtistiche>
+      <licenzeDiGuida>
+        <patente>
+          <tipoPatente>B</tipoPatente>
+          <attiva>true</attiva>
+        </patente>
+        <patente>
+          <tipoPatente>C</tipoPatente>
+          <attiva>true</attiva>
+        </patente>
+      </licenzeDiGuida>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>acrobata</professione>
+          <specialita>
+            <tipoSpecialita>equilibrismo</tipoSpecialita>
+            <attrezzi>
+              <tipoAttrezzo>scala acrobatica</tipoAttrezzo>
+            </attrezzi>
+          </specialita>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>rigger</professione>
+          <mansioni>
+            <mansione>installazione e montaggio</mansione>
+            <mansione>gestione palco e attrezzi durante lo spettacolo</mansione>
+          </mansioni>
+        </ruolo>
+        <ruolo classificazione="terziario">
+          <professione>responsabile tecnico</professione>
+          <mansioni>
+            <mansione>comunicazione delle specifiche tecniche della compagnia</mansione>
+          </mansioni>
+        </ruolo>
+        <ruolo classificazione="altro">
+          <professione>direzione compagnia</professione>
+          <mansioni>
+            <mansione>parte dell'organo decisionale della compagnia</mansione>
+          </mansioni>
+        </ruolo>
+      </ruoli>
+      <altreCompetenze>
+        <lingue>
+          <lingua>
+            <tipoLingua>Inglese</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>francese</tipoLingua>
+            <livelloConoscenza>ottimo</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>studio</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+        </lingue>
+        <attestati>
+          <attestato>
+            <tipoAttestato>Educatore Cinofilo</tipoAttestato>
+          </attestato>
+        </attestati>
+      </altreCompetenze>
+      <altreAffiliazioni>
+        <gruppi>
+          <gruppo>
+            <tipoGruppo>compagnia circense</tipoGruppo>
+            <nome>Zenhir</nome>
+          </gruppo>
+        </gruppi>
+      </altreAffiliazioni>
+    </persona>
+    <persona id="elena_bosco">
+      <anagrafica>
+        <nome>Elena</nome>
+        <cognome>Bosco</cognome>
+        <dataDiNascita>1989/07/03</dataDiNascita>
+        <luogoDiNascita>
+          <citta>Milano</citta>
+          <nazione>IT</nazione>
+        </luogoDiNascita>
+        <inAttivita>true</inAttivita>
+        <paginaWeb>https://magdaclan.com/artista/elena-bosco/</paginaWeb>
+      </anagrafica>
+      <formazioniArtistiche>
+        <formazione>
+          <livelloIstruzione>diploma</livelloIstruzione>
+          <annoConseguimento>2010</annoConseguimento>
+          <scuola>FLIC</scuola>
+          <corso>acrobazia</corso>
+          <nazione>IT</nazione>
+        </formazione>
+        <formazione>
+          <livelloIstruzione>diploma</livelloIstruzione>
+          <annoConseguimento>2019</annoConseguimento>
+          <scuola>scuola di danza di monza</scuola>
+          <corso>danza contemporanea</corso>
+          <nazione>IT</nazione>
+        </formazione>
+      </formazioniArtistiche>
+      <licenzeDiGuida>
+        <patente>
+          <tipoPatente>B</tipoPatente>
+          <attiva>true</attiva>
+        </patente>
+      </licenzeDiGuida>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>acrobata</professione>
+          <specialita>
+            <tipoSpecialita>corpo libero</tipoSpecialita>
+            <tipoSpecialita>contorsionismo</tipoSpecialita>
+            <tipoSpecialita>danza contemporanea</tipoSpecialita>
+            <tipoSpecialita>sospensione capillare</tipoSpecialita>
+          </specialita>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>rigger</professione>
+          <mansioni>
+            <mansione>installazione e montaggio</mansione>
+            <mansione>gestione palco e attrezzi durante lo spettacolo</mansione>
+          </mansioni>
+        </ruolo>
+        <ruolo classificazione="terziario">
+          <professione>responsabile cucina</professione>
+          <mansioni>
+            <mansione>comunicazione delle specifiche tecniche riguardo alla gestione della cucina della compagnia</mansione>
+          </mansioni>
+        </ruolo>
+        <ruolo classificazione="altro">
+          <professione>direzione compagnia</professione>
+          <mansioni>
+            <mansione>parte dell'organo decisionale della compagnia</mansione>
+          </mansioni>
+        </ruolo>
+      </ruoli>
+      <altreCompetenze>
+        <lingue>
+          <lingua>
+            <tipoLingua>Inglese</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>francese</tipoLingua>
+            <livelloConoscenza>ottimo</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>studio</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>spagnolo</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+        </lingue>
+      </altreCompetenze>
+      <altreAffiliazioni>
+        <gruppi>
+          <gruppo>
+            <tipoGruppo>compagnia circense</tipoGruppo>
+            <nome>Zenhir</nome>
+          </gruppo>
+        </gruppi>
+      </altreAffiliazioni>
+    </persona>
+    <persona id="tiphaine_rochais">
+      <anagrafica>
+        <nome>Tiphaine</nome>
+        <cognome>Rochais</cognome>
+        <dataDiNascita>1990/04/23</dataDiNascita>
+        <luogoDiNascita>
+          <citta>Nantes</citta>
+          <nazione>FR</nazione>
+        </luogoDiNascita>
+        <inAttivita>true</inAttivita>
+        <paginaWeb>https://stagelync.com/profile/tiphaine-rochais</paginaWeb>
+      </anagrafica>
+      <formazioniArtistiche>
+        <formazione>
+          <livelloIstruzione>diploma</livelloIstruzione>
+          <annoConseguimento>2010</annoConseguimento>
+          <scuola>FLIC</scuola>
+          <corso>acrobazia</corso>
+          <nazione>IT</nazione>
+        </formazione>
+        <formazione>
+          <annoConseguimento>in corso</annoConseguimento>
+          <scuola>scuola di musica di Toulouse</scuola>
+          <corso>canto</corso>
+          <nazione>FR</nazione>
+        </formazione>
+      </formazioniArtistiche>
+      <licenzeDiGuida>
+        <patente>
+          <tipoPatente>B</tipoPatente>
+          <attiva>true</attiva>
+        </patente>
+      </licenzeDiGuida>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>acrobata</professione>
+          <specialita>
+            <tipoSpecialita>acrobazia con attrezzo</tipoSpecialita>
+            <attrezzi>
+              <tipoAttrezzo>ruota tedesca</tipoAttrezzo>
+            </attrezzi>
+          </specialita>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>rigger</professione>
+          <mansioni>
+            <mansione>installazione e montaggio</mansione>
+            <mansione>gestione palco e attrezzi durante lo spettacolo</mansione>
+          </mansioni>
+        </ruolo>
+        <ruolo classificazione="terziario">
+          <professione>direzione compagnia</professione>
+          <mansioni>
+            <mansione>parte dell'organo decisionale della compagnia</mansione>
+          </mansioni>
+        </ruolo>
+      </ruoli>
+      <altreCompetenze>
+        <lingue>
+          <lingua>
+            <tipoLingua>Inglese</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>francese</tipoLingua>
+            <livelloConoscenza>ottimo</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>studio</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>spagnolo</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+        </lingue>
+      </altreCompetenze>
+    </persona>
+    <persona id="daniele_sorisi">
+      <anagrafica>
+        <nome>Daniele</nome>
+        <cognome>Sorisi</cognome>
+        <dataDiNascita>1989/04/13</dataDiNascita>
+        <luogoDiNascita>
+          <citta>Genova</citta>
+          <nazione>IT</nazione>
+        </luogoDiNascita>
+        <inAttivita>true</inAttivita>
+        <paginaWeb>https://magdaclan.com/artista/daniele-sorisi/</paginaWeb>
+      </anagrafica>
+      <formazioniArtistiche>
+        <formazione>
+          <livelloIstruzione>diploma</livelloIstruzione>
+          <annoConseguimento>2010</annoConseguimento>
+          <scuola>FLIC</scuola>
+          <corso>acrobazia</corso>
+          <nazione>IT</nazione>
+        </formazione>
+        <formazione>
+          <livelloIstruzione>attestato frequenza</livelloIstruzione>
+          <annoConseguimento>2020</annoConseguimento>
+          <scuola>ecole cirque paris</scuola>
+          <corso>clownerie</corso>
+          <nazione>FR</nazione>
+        </formazione>
+      </formazioniArtistiche>
+      <licenzeDiGuida>
+        <patente>
+          <tipoPatente>B</tipoPatente>
+          <attiva>true</attiva>
+        </patente>
+        <patente>
+          <tipoPatente>C</tipoPatente>
+          <attiva>true</attiva>
+        </patente>
+      </licenzeDiGuida>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>acrobata</professione>
+          <specialita>
+            <tipoSpecialita>acrobazia con attrezzo</tipoSpecialita>
+            <attrezzi>
+              <tipoAttrezzo>self-balancing scooter</tipoAttrezzo>
+              <tipoAttrezzo>monociclo</tipoAttrezzo>
+            </attrezzi>
+          </specialita>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>rigger</professione>
+          <mansioni>
+            <mansione>installazione e montaggio</mansione>
+            <mansione>gestione palco e attrezzi durante lo spettacolo</mansione>
+          </mansioni>
+        </ruolo>
+        <ruolo classificazione="terziario">
+          <professione>direzione compagnia</professione>
+          <mansioni>
+            <mansione>parte dell'organo decisionale della compagnia</mansione>
+          </mansioni>
+        </ruolo>
+      </ruoli>
+      <altreCompetenze>
+        <lingue>
+          <lingua>
+            <tipoLingua>Inglese</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>francese</tipoLingua>
+            <livelloConoscenza>ottimo</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>studio</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>spagnolo</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+        </lingue>
+        <attestati>
+          <attestato>
+            <tipoAttestato>paracadustimo</tipoAttestato>
+            <annoConseguimento>2024</annoConseguimento>
+            <attivo>true</attivo>
+          </attestato>
+        </attestati>
+      </altreCompetenze>
+    </persona>
+    <persona id="davide_de_bardi">
+      <anagrafica>
+        <nome>Davide</nome>
+        <cognome>De Bardi</cognome>
+        <soprannome>Lullu</soprannome>
+        <dataDiNascita>1986/11/07</dataDiNascita>
+        <luogoDiNascita>
+          <citta>Verona</citta>
+          <nazione>IT</nazione>
+        </luogoDiNascita>
+        <inAttivita>true</inAttivita>
+        <paginaWeb>https://magdaclan.com/artista/daniele-sorisi/</paginaWeb>
+      </anagrafica>
+      <formazioniArtistiche>
+        <formazione>
+          <livelloIstruzione>diploma</livelloIstruzione>
+          <annoConseguimento>2010</annoConseguimento>
+          <scuola>FLIC</scuola>
+          <corso>acrobazia</corso>
+          <nazione>IT</nazione>
+        </formazione>
+        <formazione>
+          <livelloIstruzione>diploma</livelloIstruzione>
+          <annoConseguimento>2015</annoConseguimento>
+          <scuola>École de Cirque de Bruxelles</scuola>
+          <corso>funambolismo</corso>
+          <nazione>BE</nazione>
+        </formazione>
+      </formazioniArtistiche>
+      <licenzeDiGuida>
+        <patente>
+          <tipoPatente>B</tipoPatente>
+          <attiva>true</attiva>
+        </patente>
+      </licenzeDiGuida>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>acrobata</professione>
+          <specialita>
+            <tipoSpecialita>equilibrismo</tipoSpecialita>
+            <tipoSpecialita>verticalismo</tipoSpecialita>
+          </specialita>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>rigger</professione>
+          <mansioni>
+            <mansione>installazione e montaggio</mansione>
+            <mansione>gestione palco e attrezzi durante lo spettacolo</mansione>
+          </mansioni>
+        </ruolo>
+        <ruolo classificazione="terziario">
+          <professione>contabile</professione>
+          <mansioni>
+            <mansione>monitoraggio e rendicontazione delle spese effettuate dai membri della compagnia durante le tournée</mansione>
+          </mansioni>
+        </ruolo>
+        <ruolo classificazione="altra">
+          <professione>direzione compagnia</professione>
+          <mansioni>
+            <mansione>parte dell'organo decisionale della compagnia</mansione>
+          </mansioni>
+        </ruolo>
+        <ruolo classificazione="altra">
+          <professione>presidente compagnia</professione>
+          <mansioni>
+            <mansione>ruolo legale</mansione>
+          </mansioni>
+        </ruolo>
+      </ruoli>
+      <altreCompetenze>
+        <lingue>
+          <lingua>
+            <tipoLingua>Inglese</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>francese</tipoLingua>
+            <livelloConoscenza>ottimo</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>studio</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>spagnolo</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+        </lingue>
+      </altreCompetenze>
+    </persona>
+    <persona id="margherita_mischitelli">
+      <anagrafica>
+        <nome>Margherita</nome>
+        <cognome>Mischitelli</cognome>
+        <dataDiNascita>1998/10/10</dataDiNascita>
+        <luogoDiNascita>
+          <citta>Reggio Emilia</citta>
+          <nazione>IT</nazione>
+        </luogoDiNascita>
+        <inAttivita>true</inAttivita>
+      </anagrafica>
+      <formazioniArtistiche>
+        <formazione>
+          <livelloIstruzione>diploma</livelloIstruzione>
+          <annoConseguimento>2020</annoConseguimento>
+          <scuola>FLIC</scuola>
+          <corso>acrobazia</corso>
+          <nazione>IT</nazione>
+        </formazione>
+      </formazioniArtistiche>
+      <licenzeDiGuida>
+        <patente>
+          <tipoPatente>B</tipoPatente>
+          <attiva>true</attiva>
+        </patente>
+      </licenzeDiGuida>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>acrobata</professione>
+          <specialita>
+            <tipoSpecialita>acrobazia con attrezzo</tipoSpecialita>
+            <attrezzi>
+              <tipoAttrezzo>ruota di Cyr</tipoAttrezzo>
+            </attrezzi>
+          </specialita>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>rigger</professione>
+          <mansioni>
+            <mansione>installazione e montaggio</mansione>
+            <mansione>gestione palco e attrezzi durante lo spettacolo</mansione>
+          </mansioni>
+        </ruolo>
+      </ruoli>
+      <altreCompetenze>
+        <lingue>
+          <lingua>
+            <tipoLingua>Inglese</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+        </lingue>
+      </altreCompetenze>
+    </persona>
+    <persona id="alessandro_maida">
+      <anagrafica>
+        <nome>Alessandro</nome>
+        <cognome>Maida</cognome>
+        <dataDiNascita>1978/10/11</dataDiNascita>
+        <luogoDiNascita>
+          <citta>Torino</citta>
+          <nazione>IT</nazione>
+        </luogoDiNascita>
+        <inAttivita>true</inAttivita>
+        <paginaWeb>https://magdaclan.com/artista/alessandro-maida/</paginaWeb>
+      </anagrafica>
+      <formazioniArtistiche>
+        <formazione>
+          <livelloIstruzione>diploma</livelloIstruzione>
+          <annoConseguimento>2005</annoConseguimento>
+          <scuola>FLIC</scuola>
+          <corso>acrobazia</corso>
+          <nazione>IT</nazione>
+        </formazione>
+        <formazione>
+          <livelloIstruzione>diploma</livelloIstruzione>
+          <annoConseguimento>2008</annoConseguimento>
+          <scuola>École de Cirque de Bruxelles</scuola>
+          <corso>funambolismo</corso>
+          <nazione>BE</nazione>
+        </formazione>
+      </formazioniArtistiche>
+      <licenzeDiGuida>
+        <patente>
+          <tipoPatente>B</tipoPatente>
+          <attiva>true</attiva>
+        </patente>
+        <patente>
+          <tipoPatente>C</tipoPatente>
+          <attiva>true</attiva>
+        </patente>
+      </licenzeDiGuida>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>acrobata</professione>
+          <specialita>
+            <tipoSpecialita>clownerie</tipoSpecialita>
+            <tipoSpecialita>equilibrismo</tipoSpecialita>
+            <attrezzi>
+              <tipoAttrezzo>monociclo</tipoAttrezzo>
+              <tipoAttrezzo>contact juggling ball</tipoAttrezzo>
+            </attrezzi>
+          </specialita>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>rigger</professione>
+          <mansioni>
+            <mansione>installazione e montaggio</mansione>
+            <mansione>gestione palco e attrezzi durante lo spettacolo</mansione>
+          </mansioni>
+        </ruolo>
+      </ruoli>
+      <altreCompetenze>
+        <lingue>
+          <lingua>
+            <tipoLingua>Inglese</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>francese</tipoLingua>
+            <livelloConoscenza>ottimo</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>studio</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+        </lingue>
+      </altreCompetenze>
+    </persona>
+    <persona id="giorgio_bertolotti">
+      <anagrafica>
+        <nome>Giorgio</nome>
+        <cognome>Bertolotti</cognome>
+        <dataDiNascita>1978/12/12</dataDiNascita>
+        <luogoDiNascita>
+          <citta>Ancona</citta>
+          <nazione>IT</nazione>
+        </luogoDiNascita>
+        <inAttivita>true</inAttivita>
+        <paginaWeb>https://www.giorgiobertolotti.it/</paginaWeb>
+      </anagrafica>
+      <formazioniArtistiche>
+        <formazione>
+          <livelloIstruzione>diploma</livelloIstruzione>
+          <annoConseguimento>2003</annoConseguimento>
+          <scuola>FLIC</scuola>
+          <corso>acrobazia</corso>
+          <nazione>IT</nazione>
+        </formazione>
+        <formazione>
+          <livelloIstruzione>diploma</livelloIstruzione>
+          <annoConseguimento>2015</annoConseguimento>
+          <scuola>scuola di fumetto</scuola>
+          <corso>fumetto</corso>
+          <nazione>IT</nazione>
+        </formazione>
+      </formazioniArtistiche>
+      <licenzeDiGuida>
+        <patente>
+          <tipoPatente>B</tipoPatente>
+          <attiva>true</attiva>
+        </patente>
+        <patente>
+          <tipoPatente>C</tipoPatente>
+          <attiva>true</attiva>
+        </patente>
+      </licenzeDiGuida>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>attore di circo</professione>
+          <specialita>
+            <tipoSpecialita>equilibrismo</tipoSpecialita>
+            <tipoSpecialita>clownerie</tipoSpecialita>
+            <tipoSpecialita>danza contemporanea</tipoSpecialita>
+            <attrezzi>
+              <tipoAttrezzo>monociclo</tipoAttrezzo>
+            </attrezzi>
+          </specialita>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>rigger</professione>
+          <mansioni>
+            <mansione>installazione e montaggio</mansione>
+            <mansione>gestione palco e attrezzi durante lo spettacolo</mansione>
+          </mansioni>
+        </ruolo>
+      </ruoli>
+      <altreCompetenze>
+        <lingue>
+          <lingua>
+            <tipoLingua>Inglese</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>francese</tipoLingua>
+            <livelloConoscenza>ottimo</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>studio</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+        </lingue>
+      </altreCompetenze>
+      <altreAffiliazioni>
+        <gruppi>
+          <gruppo>
+            <tipoGruppo>compagnia circense</tipoGruppo>
+            <nome>Arterego</nome>
+          </gruppo>
+        </gruppi>
+      </altreAffiliazioni>
+    </persona>
+    <persona id="marina_mezzogiorno_brown">
+      <anagrafica>
+        <nome>Marina</nome>
+        <cognome>Mezzogiorno-Brown</cognome>
+        <dataDiNascita>1986/10/11</dataDiNascita>
+        <luogoDiNascita>
+          <citta>Seattle</citta>
+          <nazione>US-WA</nazione>
+        </luogoDiNascita>
+        <inAttivita>true</inAttivita>
+        <paginaWeb>https://magdaclan.com/artista/marina-mezzogiorno-brown/</paginaWeb>
+      </anagrafica>
+      <formazioniArtistiche>
+        <formazione>
+          <livelloIstruzione>diploma</livelloIstruzione>
+          <annoConseguimento>2013</annoConseguimento>
+          <scuola>FLIC</scuola>
+          <corso>corda aerea</corso>
+          <nazione>IT</nazione>
+        </formazione>
+        <formazione>
+          <livelloIstruzione>diploma</livelloIstruzione>
+          <annoConseguimento>2009</annoConseguimento>
+          <scuola>Circus Wharehouse</scuola>
+          <corso>acrobazie aeree</corso>
+          <nazione>NY</nazione>
+        </formazione>
+      </formazioniArtistiche>
+      <licenzeDiGuida>
+        <patente>
+          <tipoPatente>B</tipoPatente>
+          <attiva>true</attiva>
+        </patente>
+      </licenzeDiGuida>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>acrobata</professione>
+          <specialita>
+            <tipoSpecialita>acrobazia area</tipoSpecialita>
+            <attrezzi>
+              <tipoAttrezzo>corda aerea</tipoAttrezzo>
+            </attrezzi>
+          </specialita>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>rigger</professione>
+          <mansioni>
+            <mansione>installazione e montaggio</mansione>
+            <mansione>gestione palco e attrezzi durante lo spettacolo</mansione>
+          </mansioni>
+        </ruolo>
+      </ruoli>
+      <altreCompetenze>
+        <lingue>
+          <lingua>
+            <tipoLingua>Italiano</tipoLingua>
+            <livelloConoscenza>ottimo</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>francese</tipoLingua>
+            <livelloConoscenza>ottimo</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+        </lingue>
+      </altreCompetenze>
+      <altreAffiliazioni>
+        <gruppi>
+          <gruppo>
+            <tipoGruppo>compagnia circense</tipoGruppo>
+            <nome>Cie Catalyst</nome>
+          </gruppo>
+        </gruppi>
+      </altreAffiliazioni>
+    </persona>
+    <persona id="rosario_amato">
+      <anagrafica>
+        <nome>Rosario</nome>
+        <cognome>Amato</cognome>
+        <soprannome>Maghi</soprannome>
+        <dataDiNascita>1985/08/07</dataDiNascita>
+        <luogoDiNascita>
+          <citta>Messina</citta>
+          <nazione>IT</nazione>
+        </luogoDiNascita>
+        <inAttivita>false</inAttivita>
+        <paginaWeb>https://magdaclan.com/artista/rosario-amato/</paginaWeb>
+      </anagrafica>
+      <formazioniArtistiche>
+        <formazione>
+          <livelloIstruzione>diploma</livelloIstruzione>
+          <annoConseguimento>2006</annoConseguimento>
+          <scuola>FLIC</scuola>
+          <corso>equilibrismo e acrobazia</corso>
+          <nazione>IT</nazione>
+        </formazione>
+      </formazioniArtistiche>
+      <licenzeDiGuida>
+        <patente>
+          <tipoPatente>B</tipoPatente>
+          <attiva>true</attiva>
+        </patente>
+      </licenzeDiGuida>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>acrobata</professione>
+          <specialita>
+            <tipoSpecialita>equilibrismo</tipoSpecialita>
+            <tipoSpecialita>verticali</tipoSpecialita>
+          </specialita>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>rigger</professione>
+          <mansioni>
+            <mansione>installazione e montaggio</mansione>
+            <mansione>gestione palco e attrezzi durante lo spettacolo</mansione>
+          </mansioni>
+        </ruolo>
+      </ruoli>
+      <altreCompetenze>
+        <lingue>
+          <lingua>
+            <tipoLingua>Inglese</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>francese</tipoLingua>
+            <livelloConoscenza>ottimo</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>studio</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+        </lingue>
+        <attestati>
+          <attestato>
+            <tipoAttestato>Educatore Cinofilo</tipoAttestato>
+          </attestato>
+        </attestati>
+      </altreCompetenze>
+      <altreAffiliazioni>
+        <gruppi>
+          <gruppo>
+            <tipoGruppo>compagnia circense</tipoGruppo>
+            <nome>Cie Catalyst</nome>
+          </gruppo>
+        </gruppi>
+      </altreAffiliazioni>
+    </persona>
+    <persona id="giorgia_russo">
+      <anagrafica>
+        <nome>Giorgia</nome>
+        <cognome>Russo</cognome>
+        <dataDiNascita>1988/12/12</dataDiNascita>
+        <luogoDiNascita>
+          <citta>Torino</citta>
+          <nazione>IT</nazione>
+        </luogoDiNascita>
+        <inAttivita>true</inAttivita>
+        <paginaWeb>https://magdaclan.com/artista/giorgia-russo/</paginaWeb>
+      </anagrafica>
+      <formazioniArtistiche>
+        <formazione>
+          <livelloIstruzione>diploma</livelloIstruzione>
+          <annoConseguimento>2010</annoConseguimento>
+          <scuola>FLIC</scuola>
+          <corso>aeree</corso>
+          <nazione>IT</nazione>
+        </formazione>
+      </formazioniArtistiche>
+      <licenzeDiGuida>
+        <patente>
+          <tipoPatente>B</tipoPatente>
+          <attiva>true</attiva>
+        </patente>
+      </licenzeDiGuida>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>acrobata</professione>
+          <specialita>
+            <tipoSpecialita>acrobazie con attrezzo</tipoSpecialita>
+            <attrezzi>
+              <tipoAttrezzo>corda aerea</tipoAttrezzo>
+            </attrezzi>
+          </specialita>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>rigger</professione>
+          <mansioni>
+            <mansione>installazione e montaggio</mansione>
+            <mansione>gestione palco e attrezzi durante lo spettacolo</mansione>
+          </mansioni>
+        </ruolo>
+      </ruoli>
+      <altreCompetenze>
+        <lingue>
+          <lingua>
+            <tipoLingua>Inglese</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>studio</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>francese</tipoLingua>
+            <livelloConoscenza>ottimo</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>studio</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+        </lingue>
+      </altreCompetenze>
+    </persona>
+    <persona id="erika_bettin">
+      <anagrafica>
+        <nome>Erika</nome>
+        <cognome>Bettin</cognome>
+        <inAttivita>false</inAttivita>
+      </anagrafica>
+      <formazioniArtistiche>
+        <formazione>
+          <livelloIstruzione>diploma</livelloIstruzione>
+          <annoConseguimento>2010</annoConseguimento>
+          <scuola>FLIC</scuola>
+          <corso>aeree</corso>
+          <nazione>IT</nazione>
+        </formazione>
+      </formazioniArtistiche>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>acrobata</professione>
+          <specialita>
+            <tipoSpecialita>acrobazia aerea con attrezzo</tipoSpecialita>
+            <attrezzi>
+              <tipoAttrezzo>corda aerea</tipoAttrezzo>
+            </attrezzi>
+          </specialita>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>rigger</professione>
+          <mansioni>
+            <mansione>installazione e montaggio</mansione>
+            <mansione>gestione palco e attrezzi durante lo spettacolo</mansione>
+          </mansioni>
+        </ruolo>
+      </ruoli>
+      <altreCompetenze>
+        <lingue>
+          <lingua>
+            <tipoLingua>Inglese</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>francese</tipoLingua>
+            <livelloConoscenza>ottimo</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>studio</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+        </lingue>
+      </altreCompetenze>
+    </persona>
+    <persona id="veronica_maria_canale">
+      <anagrafica>
+        <nome>Veronica Maria</nome>
+        <cognome>Canale</cognome>
+        <inAttivita>false</inAttivita>
+      </anagrafica>
+      <formazioniArtistiche>
+        <formazione>
+          <livelloIstruzione>diploma</livelloIstruzione>
+          <annoConseguimento>2010</annoConseguimento>
+          <scuola>FLIC</scuola>
+          <corso>aeree</corso>
+          <nazione>IT</nazione>
+        </formazione>
+      </formazioniArtistiche>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>acrobata</professione>
+          <specialita>
+            <tipoSpecialita>aeree</tipoSpecialita>
+          </specialita>
+        </ruolo>
+      </ruoli>
+    </persona>
+    <persona id="lucas_elias">
+      <anagrafica>
+        <nome>Lucas</nome>
+        <cognome>Elias</cognome>
+        <dataDiNascita>1986/12/25</dataDiNascita>
+        <luogoDiNascita>
+          <citta>Buenos Aires</citta>
+          <nazione>AR</nazione>
+        </luogoDiNascita>
+        <inAttivita>true</inAttivita>
+        <paginaWeb>https://magdaclan.com/artista/lucas-elias/</paginaWeb>
+      </anagrafica>
+      <formazioniArtistiche>
+        <formazione>
+          <livelloIstruzione>diploma</livelloIstruzione>
+          <annoConseguimento>2015</annoConseguimento>
+          <scuola>FLIC</scuola>
+          <corso>acrobazia</corso>
+          <nazione>IT</nazione>
+        </formazione>
+        <formazione>
+          <livelloIstruzione>diploma</livelloIstruzione>
+          <annoConseguimento>2010</annoConseguimento>
+          <scuola>Scuola di Circo di Rosario</scuola>
+          <nazione>AR</nazione>
+        </formazione>
+      </formazioniArtistiche>
+      <licenzeDiGuida>
+        <patente>
+          <tipoPatente>B</tipoPatente>
+          <attiva>true</attiva>
+        </patente>
+        <patente>
+          <tipoPatente>C</tipoPatente>
+          <attiva>true</attiva>
+        </patente>
+      </licenzeDiGuida>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>acrobata</professione>
+          <specialita>
+            <tipoSpecialita>acrobazia con attrezzo</tipoSpecialita>
+            <tipoSpecialita>porté</tipoSpecialita>
+            <attrezzi>
+              <tipoAttrezzo>palo cinese</tipoAttrezzo>
+            </attrezzi>
+          </specialita>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>rigger</professione>
+          <mansioni>
+            <mansione>installazione e montaggio</mansione>
+            <mansione>gestione palco e attrezzi durante lo spettacolo</mansione>
+          </mansioni>
+        </ruolo>
+      </ruoli>
+      <altreCompetenze>
+        <lingue>
+        <lingua>
+            <tipoLingua>italiano</tipoLingua>
+            <livelloConoscenza>ottimo</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>inglese</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>studio</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>francese</tipoLingua>
+            <livelloConoscenza>ottimo</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+        </lingue>
+      </altreCompetenze>
+      <altreAffiliazioni>
+        <gruppi>
+          <gruppo>
+            <tipoGruppo>compagnia circense</tipoGruppo>
+            <nome>Circo Paniko</nome>
+          </gruppo>
+        </gruppi>
+      </altreAffiliazioni>
+    </persona>
+    <persona id="mattia_cozzi">
+      <anagrafica>
+        <nome>Mattia</nome>
+        <cognome>Cozzi</cognome>
+        <dataDiNascita>1988/12/12</dataDiNascita>
+        <luogoDiNascita>
+          <citta>Firenze</citta>
+          <nazione>IT</nazione>
+        </luogoDiNascita>
+        <inAttivita>true</inAttivita>
+      </anagrafica>
+      <formazioniArtistiche>
+        <formazione>
+          <livelloIstruzione>diploma</livelloIstruzione>
+          <annoConseguimento>2010</annoConseguimento>
+          <scuola>di musica</scuola>
+          <corso>basso elettrico</corso>
+          <nazione>IT</nazione>
+        </formazione>
+      </formazioniArtistiche>
+      <licenzeDiGuida>
+        <patente>
+          <tipoPatente>B</tipoPatente>
+          <attiva>true</attiva>
+        </patente>
+      </licenzeDiGuida>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>tecnico</professione>
+          <specialita>
+            <tipoSpecialita>audio</tipoSpecialita>
+          </specialita>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>rigger</professione>
+          <mansioni>
+            <mansione>installazione e montaggio</mansione>
+            <mansione>montaggio e smontaggio chapiteau</mansione>
+          </mansioni>
+        </ruolo>
+      </ruoli>
+      <altreCompetenze>
+        <lingue>
+          <lingua>
+            <tipoLingua>Inglese</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>studio</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>francese</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+        </lingue>
+        <competenze>
+          <competenza>
+            <tipoCompetenza>musicale</tipoCompetenza>
+            <strumentoMusicale>basso</strumentoMusicale>
+          </competenza>
+        </competenze>
+      </altreCompetenze>
+    </persona>
+    <persona id="meron_celentano">
+      <anagrafica>
+        <nome>Meron</nome>
+        <cognome>Celentano</cognome>
+        <dataDiNascita>1988/12/12</dataDiNascita>
+        <luogoDiNascita>
+          <citta>Milano</citta>
+          <nazione>IT</nazione>
+        </luogoDiNascita>
+        <inAttivita>true</inAttivita>
+      </anagrafica>
+      <formazioniArtistiche>
+        <formazione>
+          <tipoFormazione>sul campo</tipoFormazione>
+        </formazione>
+      </formazioniArtistiche>
+      <licenzeDiGuida>
+        <patente>
+          <tipoPatente>B</tipoPatente>
+          <attiva>true</attiva>
+        </patente>
+      </licenzeDiGuida>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>tecnico</professione>
+          <specialita>
+            <tipoSpecialita>luci</tipoSpecialita>
+          </specialita>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>rigger</professione>
+          <mansioni>
+            <mansione>installazione e montaggio</mansione>
+            <mansione>montaggio e smontaggio chapiteau</mansione>
+          </mansioni>
+        </ruolo>
+      </ruoli>
+      <altreCompetenze>
+        <lingue>
+          <lingua>
+            <tipoLingua>Inglese</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>francese</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+        </lingue>
+      </altreCompetenze>
+    </persona>
+    <persona id="giorgio_benotto">
+      <anagrafica>
+        <nome>Giorgio</nome>
+        <cognome>Benotto</cognome>
+        <inAttivita>false</inAttivita>
+      </anagrafica>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>tecnico</professione>
+          <specialita>
+            <tipoSpecialita>luci</tipoSpecialita>
+          </specialita>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>rigger</professione>
+          <mansioni>
+            <mansione>installazione e montaggio</mansione>
+            <mansione>montaggio e smontaggio chapiteau</mansione>
+          </mansioni>
+        </ruolo>
+      </ruoli>
+    </persona>
+    <persona id="françois_neveu">
+      <anagrafica>
+        <nome>François</nome>
+        <cognome>Neveu</cognome>
+        <inAttivita>false</inAttivita>
+      </anagrafica>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>tecnico</professione>
+          <specialita>
+            <tipoSpecialita>audio</tipoSpecialita>
+          </specialita>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>rigger</professione>
+          <mansioni>
+            <mansione>installazione e montaggio</mansione>
+            <mansione>montaggio e smontaggio chapiteau</mansione>
+          </mansioni>
+        </ruolo>
+      </ruoli>
+    </persona>
+    <persona id="achille_zoni">
+      <anagrafica>
+        <nome>Achille</nome>
+        <cognome>Zoni</cognome>
+        <dataDiNascita>1988/12/12</dataDiNascita>
+        <luogoDiNascita>
+          <citta>Varese</citta>
+          <nazione>IT</nazione>
+        </luogoDiNascita>
+        <inAttivita>true</inAttivita>
+        <paginaWeb>https://magdaclan.com/artista/achille-zoni/</paginaWeb>
+      </anagrafica>
+      <formazioniArtistiche>
+        <formazione>
+          <tipoFormazione>corso di musica</tipoFormazione>
+          <tipoFormazione>autodidatta</tipoFormazione>
+        </formazione>
+      </formazioniArtistiche>
+      <licenzeDiGuida>
+        <patente>
+          <tipoPatente>B</tipoPatente>
+          <attiva>true</attiva>
+        </patente>
+      </licenzeDiGuida>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>musicista</professione>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>rigger</professione>
+          <mansioni>
+            <mansione>installazione e montaggio</mansione>
+            <mansione>gestione palco e attrezzi durante lo spettacolo</mansione>
+          </mansioni>
+        </ruolo>
+      </ruoli>
+      <altreCompetenze>
+        <lingue>
+          <lingua>
+            <tipoLingua>Inglese</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>studio</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>francese</tipoLingua>
+            <livelloConoscenza>ottimo</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>studio</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>spagnolo</tipoLingua>
+            <livelloConoscenza>ottimo</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>studio</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+        </lingue>
+        <usoStrumentiMusicali>
+            <tipoStrumentoMusicale>didgeridoo</tipoStrumentoMusicale>
+            <tipoStrumentoMusicale>tubi</tipoStrumentoMusicale>
+            <tipoStrumentoMusicale>charango</tipoStrumentoMusicale>
+            <tipoStrumentoMusicale>sintetizzatore</tipoStrumentoMusicale>
+            <tipoStrumentoMusicale>tastiera</tipoStrumentoMusicale>
+            <tipoStrumentoMusicale>voce</tipoStrumentoMusicale>
+          </usoStrumentiMusicali>
+      </altreCompetenze>
+    </persona>
+    <persona id="romina_concha_madrid">
+      <anagrafica>
+        <nome>Romina</nome>
+        <cognome>Concha Madrid</cognome>
+        <dataDiNascita>1988/12/12</dataDiNascita>
+        <luogoDiNascita>
+          <citta>Bogotà</citta>
+          <nazione>CO</nazione>
+        </luogoDiNascita>
+        <inAttivita>true</inAttivita>
+      </anagrafica>
+      <formazioniArtistiche>
+        <formazione>
+          <tipoFormazione>corso di musica</tipoFormazione>
+          <tipoFormazione>autodidatta</tipoFormazione>
+        </formazione>
+      </formazioniArtistiche>
+      <licenzeDiGuida>
+        <patente>
+          <tipoPatente>B</tipoPatente>
+          <attiva>true</attiva>
+        </patente>
+      </licenzeDiGuida>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>musicista</professione>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>rigger</professione>
+          <mansioni>
+            <mansione>installazione e montaggio</mansione>
+            <mansione>gestione palco e attrezzi durante lo spettacolo</mansione>
+          </mansioni>
+        </ruolo>
+      </ruoli>
+      <altreCompetenze>
+        <lingue>
+          <lingua>
+            <tipoLingua>Inglese</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>francese</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>studio</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>Italiano</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>studio</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+        </lingue>
+        <usoStrumentiMusicali>
+          <tipoStrumentoMusicale>fisarmonica</tipoStrumentoMusicale>
+          <tipoStrumentoMusicale>chitarra</tipoStrumentoMusicale>
+          <tipoStrumentoMusicale>voce</tipoStrumentoMusicale>
+        </usoStrumentiMusicali>
+      </altreCompetenze>
+    </persona>
+    <persona id="antonio_petitto">
+      <anagrafica>
+        <nome>Antonio</nome>
+        <cognome>Petitto</cognome>
+        <inAttivita>false</inAttivita>
+      </anagrafica>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>musicista</professione>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>rigger</professione>
+          <mansioni>
+            <mansione>installazione e montaggio</mansione>
+            <mansione>gestione palco e attrezzi durante lo spettacolo</mansione>
+          </mansioni>
+        </ruolo>
+      </ruoli>
+      <altreCompetenze>
+        <usoStrumentiMusicali>
+          <tipoStrumentoMusicale>basso</tipoStrumentoMusicale>
+          <tipoStrumentoMusicale>batteria</tipoStrumentoMusicale>
+          <tipoStrumentoMusicale>contrabbasso</tipoStrumentoMusicale>
+          <tipoStrumentoMusicale>violoncello</tipoStrumentoMusicale>
+          <tipoStrumentoMusicale>tastiera</tipoStrumentoMusicale>
+          <tipoStrumentoMusicale>voce</tipoStrumentoMusicale>
+        </usoStrumentiMusicali>
+      </altreCompetenze>
+    </persona>
+    <persona id="antonio_xhh">
+      <anagrafica>
+        <nome>Antonio</nome>
+        <cognome>xhh</cognome>
+        <dataDiNascita>1988/12/12</dataDiNascita>
+        <luogoDiNascita>
+          <citta>Milano</citta>
+          <nazione>IT</nazione>
+        </luogoDiNascita>
+        <inAttivita>true</inAttivita>
+      </anagrafica>
+      <formazioniArtistiche>
+        <formazione>
+          <tipoFormazione>corso di musica</tipoFormazione>
+          <tipoFormazione>autodidatta</tipoFormazione>
+        </formazione>
+      </formazioniArtistiche>
+      <licenzeDiGuida>
+        <patente>
+          <tipoPatente>B</tipoPatente>
+          <attiva>true</attiva>
+        </patente>
+      </licenzeDiGuida>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>musicista</professione>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>rigger</professione>
+          <mansioni>
+            <mansione>installazione e montaggio</mansione>
+            <mansione>gestione palco e attrezzi durante lo spettacolo</mansione>
+          </mansioni>
+        </ruolo>
+      </ruoli>
+      <altreCompetenze>
+        <lingue>
+          <lingua>
+            <tipoLingua>Inglese</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>francese</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>studio</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+          <lingua>
+            <tipoLingua>spagnolo</tipoLingua>
+            <livelloConoscenza>buono</livelloConoscenza>
+            <modalitaApprendimento>
+              <tipoModalitaApprendimento>viaggio</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>lavoro</tipoModalitaApprendimento>
+              <tipoModalitaApprendimento>studio</tipoModalitaApprendimento>
+            </modalitaApprendimento>
+          </lingua>
+        </lingue>
+        <usoStrumentiMusicali>
+            <tipoStrumentoMusicale>basso</tipoStrumentoMusicale>
+            <tipoStrumentoMusicale>batteria</tipoStrumentoMusicale>
+            <tipoStrumentoMusicale>voce</tipoStrumentoMusicale>
+          </usoStrumentiMusicali>
+      </altreCompetenze>
+    </persona>
+    <persona id="flavio_cortese">
+      <anagrafica>
+        <nome>Flavio</nome>
+        <cognome>Cortese</cognome>
+        <inAttivita>false</inAttivita>
+      </anagrafica>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>tecnico</professione>
+          <specialita>
+            <tipoSpecialita>audio</tipoSpecialita>
+          </specialita>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>rigger</professione>
+          <mansioni>
+            <mansione>installazione e montaggio</mansione>
+            <mansione>montaggio e gestione impianto durante lo spettacolo</mansione>
+          </mansioni>
+        </ruolo>
+      </ruoli>
+    </persona>
+    <persona id="andrea_avoledo">
+      <anagrafica>
+        <nome>Andrea</nome>
+        <cognome>Avoledo</cognome>
+        <inAttivita>false</inAttivita>
+      </anagrafica>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>tecnico</professione>
+          <specialita>
+            <tipoSpecialita>luci</tipoSpecialita>
+          </specialita>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>rigger</professione>
+          <mansioni>
+            <mansione>installazione e montaggio</mansione>
+            <mansione>montaggio e gestione impianto luci durante lo spettacolo</mansione>
+          </mansioni>
+        </ruolo>
+      </ruoli>
+    </persona>
+    <persona id="pierpaolo_pontarollo">
+      <anagrafica>
+        <nome>Pierpaolo</nome>
+        <cognome>Pontarollo</cognome>
+        <inAttivita>false</inAttivita>
+      </anagrafica>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>musicista</professione>
+        </ruolo>
+      </ruoli>
+    </persona>
+    <persona id="giovanni_falvo">
+      <anagrafica>
+        <nome>Giovanni</nome>
+        <cognome>Falvo</cognome>
+        <inAttivita>false</inAttivita>
+      </anagrafica>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>musicista</professione>
+        </ruolo>
+      </ruoli>
+    </persona>
+    <persona id="annalisa_bonvicini">
+      <anagrafica>
+        <nome>Annalisa</nome>
+        <cognome>Bonvicini</cognome>
+        <inAttivita>false</inAttivita>
+      </anagrafica>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>manager</professione>
+        </ruolo>
+        <ruolo classificazione="secondario">
+          <professione>costumista</professione>
+        </ruolo>
+      </ruoli>
+    </persona>
+    <persona id="valentina_santi">
+      <anagrafica>
+        <nome>Valentina</nome>
+        <cognome>Santi</cognome>
+        <inAttivita>true</inAttivita>
+      </anagrafica>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>manager</professione>
+        </ruolo>
+      </ruoli>
+    </persona>
+    <persona id="ester_beghelli">
+      <anagrafica>
+        <nome>Ester</nome>
+        <cognome>Beghelli</cognome>
+        <inAttivita>true</inAttivita>
+      </anagrafica>
+      <ruoli>
+        <ruolo classificazione="principale">
+          <professione>aiuto manager</professione>
+        </ruolo>
+      </ruoli>
+    </persona>
+  </persone>
+  <tecnica>
+    <strutture>
+      <struttura id="st_001">
+        <datiGenerali>
+          <tipo>tendone</tipo>
+          <nome>chapiteau</nome>
+          <annoProduzione>2000</annoProduzione>
+          <annoAcquisto>2010</annoAcquisto>
+          <altriProprietari>
+            <exProprietario >
+              <nome>CircoAria</nome>
+              <nazionalita>IT</nazionalita>         
+            </exProprietario>
+            <exProprietario >
+              <nome>CircoAcqua</nome>
+              <nazionalita>ES</nazionalita>         
+            </exProprietario>
+            <exProprietario >
+              <nome>CircoFuoco</nome>
+              <nazionalita>FR</nazionalita>         
+            </exProprietario>
+          </altriProprietari>
+          <certificazioni>
+            <certificazione tipo="statica">
+              <tipoDocumento>digitale</tipoDocumento>
+              <validità>2030-12-31</validità>
+            </certificazione> 
+            <certificazione tipo="antiIncendio">
+              <tipoDocumento>digitale</tipoDocumento>
+              <validità>2026-12-31</validità>
+            </certificazione>
+          </certificazioni>
+          <numeroPosti>194</numeroPosti>
+          <usciteEmergenza>
+            <quantita>4</quantita>
+            <coloreSfondo>verde</coloreSfondo>
+            <illuminazione>true</illuminazione>
+          </usciteEmergenza>
+          <colori>
+            <colore>Blu</colore>
+            <colore>Viola</colore>
+          </colori>
+          <formaPianta>circolare</formaPianta>
+          <dimensioni>
+            <altezza unita="m">6</altezza>
+            <diametro unita="m">22</diametro>
+            <area unita="m²">380</area>
+          </dimensioni>
+          <riscaldamento>false</riscaldamento>
+          <montaggio>
+            <durata unita="ore">30</durata>
+            <fase>
+              <ordine>1</ordine>
+              <attivita>misurare e segnare il suolo</attivita>
+            </fase>
+            <fase>
+              <ordine>2</ordine>
+              <attivita>posa ancoraggi e picchetti</attivita>
+            </fase>
+            <fase>
+              <ordine>3</ordine>
+              <attivita>tensionamento teli e tiranti</attivita>
+            </fase>
+            <fase>
+              <ordine>4</ordine>
+              <attivita>montaggio tribune e impianti</attivita>
+            </fase>
+          </montaggio>
+          <smontaggioTotale>
+            <durata unita="ore">18</durata>
+          </smontaggioTotale>
+        </datiGenerali>
+        <componenti>
+          <componente id="c_tenda_1">
+            <nome>tenda tetto</nome>
+            <tipo>tenda</tipo>
+            <materiale>pvc</materiale>
+            <colore>blue</colore>
+            <dimensioni unita="m">
+              <perimetro>40</perimetro>
+              <altezza>8</altezza>
+            </dimensioni>
+            <quantità>1</quantità>
+            <statoConservazione>distinto</statoConservazione>
+          </componente>
+          <componente id="c_tenda_2" tipo="tenda">
+            <nome>laterali</nome>
+            <tipo>tenda</tipo>
+            <materiale>pvc</materiale>
+            <colore>blue</colore>
+            <dimensioni unita="cm">
+              <altezza>220</altezza>
+              <larghezza>400</larghezza>
+              <spessore>2</spessore>
+            </dimensioni>
+            <lotto id="lotto_c_tenda_2">
+              <quantita>6</quantita>
+            </lotto>
+            <statoConservazione>distinto</statoConservazione>
+          </componente>
+          <componente id="picchetto_1">
+            <nome>picchetto tiranti</nome>
+            <tipo>picchetto</tipo>
+            <materiale>ferro</materiale>
+            <colore>grigio</colore>
+            <colore>ruggine</colore>
+            <dimensioni unita="cm">
+              <altezza>50</altezza>
+              <spessore>6</spessore>
+            </dimensioni>
+            <lotto id="lotto_picchetto_1">
+              <quantita>12</quantita>
+            </lotto>
+            <statoConservazione>discreto</statoConservazione>
+          </componente>
+          <componente id="picchetto_2">
+            <nome>picchetto decorazioni</nome>
+            <tipo>picchetto</tipo>
+            <materiale>ferro</materiale>
+            <colore>grigio</colore>
+            <colore>ruggine</colore>
+            <dimensioni unita="cm">
+              <altezza>25</altezza>
+              <spessore>4</spessore>
+            </dimensioni>
+            <lotto id="lotto_picchetto_2">
+              <quantita>50</quantita>
+            </lotto>
+            <statoConservazione>discreto</statoConservazione>
+          </componente>
+        </componenti>
+      </struttura>
+      <struttura id="st_002">
+        <datiGenerali>
+          <tipo>tenda ristoro</tipo>
+          <nome>stretch tent</nome>
+          <annoProduzione>2020</annoProduzione>
+          <annoAcquisto>2020</annoAcquisto>
+          <numeroPosti>20</numeroPosti>
+          <colori>
+            <colore>Blu</colore>
+          </colori>
+          <formaPianta>irregolare</formaPianta>
+          <dimensioni>
+            <area unita="m²">6</area>
+          </dimensioni>
+          <riscaldamento>false</riscaldamento>
+          <montaggio>
+            <durata unita="ore">1</durata>
+            <fase>
+              <ordine>1</ordine>
+              <attivita>misurare e segnare il suolo</attivita>
+            </fase>
+            <fase>
+              <ordine>2</ordine>
+              <attivita>posa ancoraggi e pali</attivita>
+            </fase>
+            <fase>
+              <ordine>3</ordine>
+              <attivita>tensionamento telo e tiranti</attivita>
+            </fase>
+          </montaggio>
+          <smontaggioTotale>
+            <durata unita="ore">0.5</durata>
+          </smontaggioTotale>
+        </datiGenerali>
+        <componenti>
+          <componente id="stretch_tent_tenda">
+            <nome>tenda tetto</nome>
+            <tipo>tenda</tipo>
+            <materiale>tessuto impermeabile</materiale>
+            <colore>blue</colore>
+            <dimensioni unita="m">
+              <perimetro>8</perimetro>
+            </dimensioni>
+            <quantità>1</quantità>
+            <statoConservazione>ottimo</statoConservazione>
+          </componente>
+          <componente id="stretch_tent_palo">
+            <nome>pali</nome>
+            <tipo>pali</tipo>
+            <materiale>ferro</materiale>
+            <colore>nero</colore>
+            <dimensioni unita="cm">
+              <diametro>5</diametro>
+              <lunghezza>200</lunghezza>
+            </dimensioni>
+            <lotto id="lotto_stretch_tent_palo">
+              <quantita>6</quantita>
+            </lotto>
+            <statoConservazione>ottimo</statoConservazione>
+          </componente>
+        </componenti>
+      </struttura>
+    </strutture>
+    <impianti>
+      <impiantoAudio id="aud_001">
+            <stato>proprietario</stato>
+            <casaProduttrice>LEM</casaProduttrice>
+            <annoProduzione>2010</annoProduzione>
+            <annoAcquisto>2018</annoAcquisto>
+            <altriProprietari>
+              <exProprietario >
+                <nome>CircoAria</nome>
+                <nazionalita>IT</nazionalita>         
+              </exProprietario>
+              <exProprietario >
+                <nome>CircoAcqua</nome>
+                <nazionalita>ES</nazionalita>         
+              </exProprietario>
+              <exProprietario >
+                <nome>CircoFuoco</nome>
+                <nazionalita>FR</nazionalita>         
+              </exProprietario>
+            </altriProprietari>
+            <colori>
+              <colore>nero</colore>
+            </colori>
+            <assorbimentoTot unita="Kw">25</assorbimentoTot>
+            <componente id="c_subw" tipo="audio">
+              <nome>cassa audio</nome>
+              <tipo>subwoofer</tipo>
+              <assorbimento unita="watt">800</assorbimento>
+              <conatura>
+                <marca>Eighteen Sound</marca>
+                <dimensioni unita="pollici">18</dimensioni>          
+              </conatura>
+              <materiale>legno</materiale>
+              <colore>nero</colore>
+              <dimensioni unita="cm">
+                <altezza>220</altezza>
+                <larghezza>80</larghezza>
+                <profondita>60</profondita>
+              </dimensioni>
+              <lotto id="lotto_c_subw">
+                <quantita>4</quantita>
+              </lotto>
+              <statoConservazione>ottimo</statoConservazione>
+            </componente>
+            <componente id="c_bass" tipo="audio">
+              <nome>cassa audio</nome>
+              <tipo>basso</tipo>
+              <assorbimento unita="watt">400</assorbimento>
+              <conatura>
+                <marca>Eighteen Sound</marca>
+                <dimensioni unita="pollici">10</dimensioni>          
+              </conatura>
+              <materiale>legno</materiale>
+              <colore>nero</colore>
+              <dimensioni unita="cm">
+                <altezza>80</altezza>
+                <larghezza>80</larghezza>
+                <profondita>60</profondita>
+              </dimensioni>
+              <lotto id="lotto_c_bass">
+                <quantita>4</quantita>
+              </lotto>
+              <statoConservazione>ottimo</statoConservazione>
+            </componente>
+            <componente id="c_m_bass" tipo="audio">
+              <nome>cassa audio</nome>
+              <tipo>medio-basso</tipo>
+              <assorbimento unita="watt">400</assorbimento>
+              <conatura>
+                <marca>Eighteen Sound</marca>
+                <dimensioni unita="pollici">10</dimensioni>          
+              </conatura>
+              <materiale>legno</materiale>
+              <colore>nero</colore>
+              <dimensioni unita="cm">
+                <altezza>80</altezza>
+                <larghezza>80</larghezza>
+                <profondita>60</profondita>
+              </dimensioni>
+              <lotto id="lotto_c_m_bass">
+                <quantita>4</quantita>
+              </lotto>
+              <statoConservazione>ottimo</statoConservazione>
+            </componente>
+            <componente id="c_med" tipo="audio">
+              <nome>cassa audio</nome>
+              <tipo>medio</tipo>
+              <assorbimento unita="watt">500</assorbimento>
+              <conatura>
+                <marca>Eighteen Sound</marca>
+                <dimensioni unita="pollici">10</dimensioni>          
+              </conatura>
+              <materiale>legno</materiale>
+              <colore>nero</colore>
+              <dimensioni unita="cm">
+                <altezza>80</altezza>
+                <larghezza>80</larghezza>
+                <profondita>60</profondita>
+              </dimensioni>
+              <lotto id="lotto_c_med">
+                <quantita>4</quantita>
+              </lotto>
+              <statoConservazione>ottimo</statoConservazione>
+            </componente>
+            <componente id="c_alto" tipo="audio">
+              <nome>cassa audio</nome>
+              <tipo>tweeter</tipo>
+              <assorbimento unita="watt">200</assorbimento>
+              <conatura>
+                <marca>Eighteen Sound</marca>
+                <dimensioni unita="pollici">5</dimensioni>          
+              </conatura>
+              <materiale>legno</materiale>
+              <colore>nero</colore>
+              <dimensioni unita="cm">
+                <altezza>40</altezza>
+                <larghezza>60</larghezza>
+                <profondita>40</profondita>
+              </dimensioni>
+              <lotto id="lotto_c_alto">
+                <quantita>4</quantita>
+              </lotto>
+              <statoConservazione>ottimo</statoConservazione>
+            </componente>
+            <mixerAudio id="mixer_aud_01">
+              <marca>Yamaha</marca>
+              <modello>MG16XU</modello>
+            </mixerAudio>
+            <microfoni>
+              <microfono id="mic_01">
+                <tipo>dinamico</tipo>
+                <marca>Shure</marca>
+                <modello>SM58</modello>
+                <connettore>XLR</connettore>
+                <lotto id="lotto_mic_01">
+                  <quantita>10</quantita>
+                </lotto>
+              </microfono>
+              <microfono id="mic_02">
+                <tipo>lavalier</tipo>
+                <marca>sennheiser</marca>
+                <modello>MKE2</modello>
+                <connettore>XLR</connettore>
+                <lotto id="lotto_mic_02">
+                  <quantita>4</quantita>
+                </lotto>
+              </microfono>
+            </microfoni>
+            <computer>
+              <marca>Apple</marca>
+              <modello>MacBookPro</modello>
+              <dimensioni unita="pollici">16</dimensioni>
+            </computer>
+      </impiantoAudio>
+      <impiantoLuci id="luci_001">
+            <stato>proprietario</stato>
+            <casaProduttrice>xxx</casaProduttrice>
+            <annoProduzione>2010</annoProduzione>
+            <annoAcquisto>2018</annoAcquisto>
+            <altriProprietari>
+              <exProprietario >
+                <nome>CircoAria</nome>
+                <nazionalita>IT</nazionalita>         
+              </exProprietario>
+              <exProprietario >
+                <nome>CircoAcqua</nome>
+                <nazionalita>ES</nazionalita>         
+              </exProprietario>
+              <exProprietario >
+                <nome>CircoFuoco</nome>
+                <nazionalita>FR</nazionalita>         
+              </exProprietario>
+            </altriProprietari>
+            <colori>
+              <colore>nero</colore>
+            </colori>
+            <assorbimentoTot unita="kW">20</assorbimentoTot>
+            <componenti>
+              <componente id="par_led_001">
+                <nome>luce</nome>
+                <tipo>par led</tipo> 
+                <marca>Chauvet</marca>
+                <modello>COLORado 1-QUAD</modello>
+                <assorbimento unita="watt">5</assorbimento>
+                <materiale></materiale>
+                <colore>nero</colore>
+                <dimensioni></dimensioni>
+                <lotto id="lotto_par_led_001">
+                  <quantita>7</quantita>
+                </lotto>
+                <statoConservazione>ottimo</statoConservazione>
+              </componente>
+              <componente id="testa_mob_001">
+                <nome>luce</nome>
+                <tipo>testa mobile</tipo> 
+                <marca>Clay Paky</marca>
+                <modello>Sharpy</modello>
+                <assorbimento unita="watt">189</assorbimento>
+                <materiale></materiale>
+                <colore>nero</colore>
+                <dimensioni></dimensioni>
+                <lotto id="lotto_testa_mob_001">
+                  <quantita>5</quantita>
+                </lotto>
+                <statoConservazione>ottimo</statoConservazione>
+              </componente>
+              <componente id="barra_led_001">
+                <nome>luce</nome>
+                <tipo>barra led</tipo> 
+                <marca>Behringer</marca>
+                <modello>LED FLOODLIGHT BAR 240-8 RGB</modello>
+                <assorbimento unita="watt">23</assorbimento>
+                <materiale></materiale>
+                <colore>nero</colore>
+                <dimensioni unita="cm">
+                  <lunghezza>107.9</lunghezza>
+                  <larghezza>8.8</larghezza>
+                  <altezza>6.5</altezza>
+                </dimensioni>
+                <lotto id="lotto_barra_led_001">
+                  <quantita>6.0</quantita>
+                </lotto>
+                <statoConservazione>ottimo</statoConservazione>
+              </componente>
+              <mixerLuci id="mixer_luci_001">
+                <marca>Proel</marca>
+                <modello>Icarus MH1</modello>
+              </mixerLuci>
+            </componenti>
+      </impiantoLuci>
+    </impianti>
+    <effetti>
+      <apparecchio>
+        <nome>macchina del fumo</nome>
+        <tipo>fog machine</tipo>
+        <marca>Antari</marca>
+        <modello>Hf100</modello>
+      </apparecchio>
+    </effetti>
+    <scenografia>
+      <oggettoDiScena id="velo_01">
+        <nome>velo</nome>
+        <tipo>velo</tipo>
+        <materiali>
+          <materiale>PVC</materiale>
+        </materiali>
+        <dimensioni unita="m">
+          <larghezza>8</larghezza>
+          <lunghezza>8</lunghezza>
+        </dimensioni>
+        <uso>creare un ambiente semi-privato dove si svolge una scena durante uno spettacolo</uso>
+      </oggettoDiScena>
+      <oggettoDiScena id="tavolo_01">
+        <nome>tavolo</nome>
+        <tipo>arredamento</tipo>
+        <materiali>
+          <materiale>legno</materiale>
+        </materiali>
+        <dimensioni unita="cm">
+          <larghezza>160</larghezza>
+          <lunghezza>80</lunghezza>
+          <altezza>70</altezza>
+        </dimensioni>
+        <uso>oggetto usato sia durante dei numeri acrobatici che come luogo dove depositare altri oggetti durante uno spettacolo</uso>
+      </oggettoDiScena>
+      <oggettoDiScena id="divano_01">
+        <nome>divano</nome>
+        <tipo>arredamento</tipo>
+        <materiali>
+          <materiale>legno</materiale>
+          <materiale>velluto</materiale>
+          <materiale>spugna</materiale>
+        </materiali>
+        <dimensioni unita="cm">
+          <larghezza>140</larghezza>
+          <profondita>80</profondita>
+          <altezza>70</altezza>
+        </dimensioni>
+        <uso>oggetto impiegato durante gli spettacoli</uso>
+      </oggettoDiScena>
+      <oggettoDiScena id="sedia_01">
+        <nome>sedia</nome>
+        <tipo>arredamento</tipo>
+        <materiali>
+          <materiale>legno</materiale>
+        </materiali>
+        <dimensioni unita="cm">
+          <larghezza>40</larghezza>
+          <profondita>40</profondita>
+          <altezza>100</altezza>
+        </dimensioni>
+        <uso>oggetto impiegato durante gli spettacoli</uso>
+      </oggettoDiScena>
+      <oggettoDiScena id="sedia_02">
+        <nome>sedia</nome>
+        <tipo>arredamento</tipo>
+        <materiali>
+          <materiale>legno</materiale>
+        </materiali>
+        <dimensioni unita="cm">
+          <larghezza>40</larghezza>
+          <profondita>40</profondita>
+          <altezza>100</altezza>
+        </dimensioni>
+        <uso>oggetto impiegato durante gli spettacoli</uso>
+      </oggettoDiScena>
+      <oggettoDiScena id="sedia_03">
+        <nome>sedia</nome>
+        <tipo>arredamento</tipo>
+        <materiali>
+          <materiale>legno</materiale>
+        </materiali>
+        <dimensioni unita="cm">
+          <larghezza>40</larghezza>
+          <profondita>40</profondita>
+          <altezza>100</altezza>
+        </dimensioni>
+        <uso>oggetto impiegato durante gli spettacoli</uso>
+      </oggettoDiScena>
+      <oggettoDiScena id="sedia_04">
+        <nome>sedia</nome>
+        <tipo>arredamento</tipo>
+        <materiali>
+          <materiale>legno</materiale>
+        </materiali>
+        <dimensioni unita="cm">
+          <larghezza>40</larghezza>
+          <profondita>40</profondita>
+          <altezza>100</altezza>
+        </dimensioni>
+        <uso>oggetto impiegato durante gli spettacoli</uso>
+      </oggettoDiScena>
+      <oggettoDiScena id="macchina_scrivere_01">
+        <nome>macchina da scrivere</nome>
+        <tipo>arredamento</tipo>
+        <materiali>
+          <materiale>ferro</materiale>
+          <materiale>plastica</materiale>
+        </materiali>
+        <dimensioni unita="cm">
+          <larghezza>30</larghezza>
+          <profondita>20</profondita>
+          <altezza>15</altezza>
+        </dimensioni>
+        <uso>oggetto impiegato durante gli spettacoli</uso>
+      </oggettoDiScena>
+      <oggettoDiScena id="macchina_scrivere_02">
+        <nome>macchina da scrivere</nome>
+        <tipo>arredamento</tipo>
+        <materiali>
+          <materiale>ferro</materiale>
+          <materiale>plastica</materiale>
+        </materiali>
+        <dimensioni unita="cm">
+          <larghezza>30</larghezza>
+          <profondita>20</profondita>
+          <altezza>15</altezza>
+        </dimensioni>
+        <uso>oggetto impiegato durante gli spettacoli</uso>
+      </oggettoDiScena>
+      <oggettoDiScena id="macchina_scrivere_03">
+        <nome>macchina da scrivere</nome>
+        <tipo>arredamento</tipo>
+        <materiali>
+          <materiale>ferro</materiale>
+          <materiale>plastica</materiale>
+        </materiali>
+        <dimensioni unita="cm">
+          <larghezza>30</larghezza>
+          <profondita>20</profondita>
+          <altezza>15</altezza>
+        </dimensioni>
+        <uso>oggetto impiegato durante gli spettacoli</uso>
+      </oggettoDiScena>
+    </scenografia>
+    <attrezzi>
+      <attrezzo id="ruota_cyr">
+        <nomeAttrezzo>rue cyr</nomeAttrezzo>
+        <materiali>
+          <materiale>acciaio</materiale>
+        </materiali>
+        <dimensioni unita="cm">
+          <diametro>230</diametro>
+          <sezione>4</sezione>
+        </dimensioni>
+      </attrezzo>
+      <attrezzo id="scala_acrobatica_01">
+        <nomeAttrezzo>scala acrobatica</nomeAttrezzo>
+        <materiali>
+          <materiale>acciaio</materiale>
+        </materiali>
+        <dimensioni unita="cm">
+          <altezza>280</altezza>
+          <larghezza>50</larghezza>
+        </dimensioni>
+      </attrezzo>
+      <attrezzo id="scala_acrobatica_02">
+        <nomeAttrezzo>scala acrobatica</nomeAttrezzo>
+        <materiali>
+          <materiale>acciaio</materiale>
+        </materiali>
+        <dimensioni unita="cm">
+          <altezza>280</altezza>
+          <larghezza>50</larghezza>
+        </dimensioni>
+      </attrezzo>
+      <attrezzo id="scala_acrobatica_03">
+        <nomeAttrezzo>scala acrobatica</nomeAttrezzo>
+        <materiali>
+          <materiale>acciaio</materiale>
+        </materiali>
+        <dimensioni unita="cm">
+          <altezza>280</altezza>
+          <larghezza>50</larghezza>
+        </dimensioni>
+      </attrezzo>
+      <attrezzo id="ruota_tedesca_01">
+        <nomeAttrezzo>ruota tedesca</nomeAttrezzo>
+        <materiali>
+          <materiale>acciaio</materiale>
+        </materiali>
+        <dimensioni unita="cm">
+          <altezza>230</altezza>
+          <profondita>40</profondita>
+        </dimensioni>
+      </attrezzo>
+      <attrezzo id="self_balancing_scooter_01">
+        <nomeAttrezzo>self-balancing scooter</nomeAttrezzo>
+        <materiali>
+          <materiale>acciaio</materiale>
+          <materiale>plastica</materiale>
+        </materiali>
+        <dimensioni unita="cm">
+          <larghezza>40</larghezza>
+          <profondita>25</profondita>
+          <altezza>20</altezza>
+        </dimensioni>
+      </attrezzo>
+      <attrezzo id="monociclo_01">
+        <nomeAttrezzo>monociclo</nomeAttrezzo>
+        <materiali>
+          <materiale>acciaio</materiale>
+          <materiale>plastica</materiale>
+        </materiali>
+        <dimensioni unita="cm">
+          <altezza>60</altezza>
+        </dimensioni>
+      </attrezzo>
+      <attrezzo id="corda_aerea_01">
+        <nomeAttrezzo>corda aerea</nomeAttrezzo>
+        <materiali>
+          <materiale>cotone</materiale>
+        </materiali>
+        <dimensioni unita="cm">
+          <lunghezza>800</lunghezza>
+          <sezione>4</sezione>
+        </dimensioni>
+      </attrezzo>
+      <attrezzo id="sedia_acrobatica_01">
+        <nomeAttrezzo>sedia acrobatica</nomeAttrezzo>
+        <materiali>
+          <materiale>legno</materiale>
+        </materiali>
+        <dimensioni unita="cm">
+          <altezza>70</altezza>
+          <larghezza>40</larghezza>
+          <profondita>40</profondita>
+        </dimensioni>
+      </attrezzo>
+      <attrezzo id="sedia_acrobatica_02">
+        <nomeAttrezzo>sedia acrobatica</nomeAttrezzo>
+        <materiali>
+          <materiale>legno</materiale>
+        </materiali>
+        <dimensioni unita="cm">
+          <altezza>70</altezza>
+          <larghezza>40</larghezza>
+          <profondita>40</profondita>
+        </dimensioni>
+      </attrezzo>
+      <attrezzo id="sedia_acrobatica_03">
+        <nomeAttrezzo>sedia acrobatica</nomeAttrezzo>
+        <materiali>
+          <materiale>legno</materiale>
+        </materiali>
+        <dimensioni unita="cm">
+          <altezza>70</altezza>
+          <larghezza>40</larghezza>
+          <profondita>40</profondita>
+        </dimensioni>
+      </attrezzo>
+      
+    </attrezzi>
+  </tecnica>
+  <strumentiMusicali>
+    <strumento id="batteria_01">
+      <nome>batteria</nome>
+      <tipoStrumento>a percussione</tipoStrumento>
+      <proprieta>personale</proprieta>
+    </strumento>
+    <strumento id="chitarra_elettrica_01">
+      <nome>chitarra elettrica</nome>
+      <tipoStrumento>a corda</tipoStrumento>
+      <proprieta>personale</proprieta>
+    </strumento>
+    <strumento id="chitarra_elettrica_02">
+      <nome>chitarra elettrica</nome>
+      <tipoStrumento>a corda</tipoStrumento>
+      <proprieta>personale</proprieta>
+    </strumento>
+    <strumento id="chitarra_acustica_01">
+      <nome>chitarra acustica</nome>
+      <tipoStrumento>a corda</tipoStrumento>
+      <proprieta>personale</proprieta>
+    </strumento>
+    <strumento id="basso_01">
+      <nome>basso elettrico</nome>
+      <tipoStrumento>a corda</tipoStrumento>
+      <proprieta>personale</proprieta>
+    </strumento>
+    <strumento id="basso_02">
+      <nome>basso elettrico</nome>
+      <tipoStrumento>a corda</tipoStrumento>
+      <proprieta>personale</proprieta>
+    </strumento>
+    <strumento id="contrabbasso_elettrico_01">
+      <nome>contrabasso elettrico</nome>
+      <tipoStrumento>a corda</tipoStrumento>
+      <proprieta>personale</proprieta>
+    </strumento>
+    <strumento id="tastiera_01">
+      <nome>tastiera elettrica</nome>
+      <tipoStrumento>elettrico</tipoStrumento>
+      <proprieta>personale</proprieta>
+    </strumento>
+    <strumento id="sintetizzatore_01">
+      <nome>sintetizzatore</nome>
+      <tipoStrumento>elettrico</tipoStrumento>
+      <proprieta>personale</proprieta>
+    </strumento>
+    <strumento id="fisarmonica_01">
+      <nome>fisarmonica</nome>
+      <tipoStrumento>ad aria</tipoStrumento>
+      <proprieta>personale</proprieta>
+    </strumento>
+    <strumento id="armonica_01">
+      <nome>armonica</nome>
+      <tipoStrumento>ad aria</tipoStrumento>
+      <proprieta>personale</proprieta>
+    </strumento>
+    <strumento id="ukulele_01">
+      <nome>ukulele</nome>
+      <tipoStrumento>a corda</tipoStrumento>
+      <proprieta>personale</proprieta>
+    </strumento>
+    <strumento id="didgeridoo_01">
+      <nome>didgeridoo</nome>
+      <tipoStrumento>ad aria</tipoStrumento>
+      <proprieta>personale</proprieta>
+    </strumento>
+  </strumentiMusicali>
+  <spettacoli>
+    <spettacolo id="e_un_attimo" lang="it">
+      <nome>É un attimo!</nome>
+      <descrizione>è un attimo:Uno scatto tra amici alla festa di matrimonio. Clic. La foto si ricompone all’addio al celibato. Un altro clic, ma qualcuno manca. Un altro attimo e tutto si sgretola. L’istante dopo è la fine, o forse l’inizio della storia di tutti noi.“È un Attimo” è la storia italianissima di tutti noi.Un abito da sposa, otto amici acrobati, tre musicisti, alcune sedie e un tavolo: la fotografia di un matrimonio, la prima di una catena di immagini sorprendenti ed evanescenti. Inutile cercare di afferrare il tempo, non resta che ricordarlo: come sfogliando un vecchio album di famiglia, lo spettacolo porta agli occhi del pubblico una sequenza di scatti rubati al passato, che diventano realtà nella pista del tendone grazie al talento sorprendente di un gruppo di artisti poliedrici. Uno spettacolo in cui riconoscersi, prendersi in giro con tenerezza e umorismo.</descrizione>
+      <periodoProduzione>
+        <da>2016</da>
+        <a>2017</a>
+      </periodoProduzione>
+      <attivo>false</attivo>
+      <numeroRepliche>36</numeroRepliche>
+      <durata unita="minuti">90</durata>
+      <disciplineCircensi>
+        <tipoDisciplina>acrobatica</tipoDisciplina>
+        <tipoDisciplina>sedia di equilibrio</tipoDisciplina>
+        <tipoDisciplina>manipolazione di oggetti</tipoDisciplina>
+        <tipoDisciplina>verticalismo</tipoDisciplina>
+        <tipoDisciplina>danza</tipoDisciplina>
+        <tipoDisciplina>corda aerea</tipoDisciplina>
+        <tipoDisciplina>giocoleria</tipoDisciplina>
+      </disciplineCircensi>
+      <partecipazioni>
+        <partecipazione>
+          <personaRef ref="alessandro_maida"/>
+          <ruoloScenico>acrobata</ruoloScenico>
+          <personaggioScenico>zio</personaggioScenico>
+          <periodoPresenza unita="anno">
+            <da>2017</da>
+            <a>2019</a>
+          </periodoPresenza>
+        </partecipazione>
+        <partecipazione>
+          <personaRef ref="elena_bosco"/>
+          <ruoloScenico>acrobata</ruoloScenico>
+          <personaggioScenico>zia</personaggioScenico>
+          <periodoPresenza unita="anno">
+            <da>2017</da>
+            <a>2019</a>
+          </periodoPresenza>
+        </partecipazione>
+        <partecipazione>
+          <personaRef ref="daniele_sorisi"/>
+          <ruoloScenico>acrobata</ruoloScenico>
+          <personaggioScenico>nipote</personaggioScenico>
+          <usoAttrezzi>
+            <attrezzoRef ref="self_balancing_scooter_01"/>
+          </usoAttrezzi>
+          <periodoPresenza unita="anno">
+            <da>2017</da>
+            <a>2019</a>
+          </periodoPresenza>
+        </partecipazione>
+        <partecipazione>
+          <personaRef ref="giulio_lanfranco"/>
+          <ruoloScenico>acrobata</ruoloScenico>
+          <ruoloTecnico>rigger</ruoloTecnico>
+          <personaggioScenico>genitore</personaggioScenico>
+          <usoAttrezzi>
+            <attrezzoRef ref="sedia_acrobatica_01"/>
+            <attrezzoRef ref="sedia_acrobatica_02"/>
+            <attrezzoRef ref="sedia_acrobatica_03"/>
+          </usoAttrezzi>
+          <periodoPresenza unita="anno">
+            <da>2017</da>
+            <a>2019</a>
+          </periodoPresenza>
+        </partecipazione>
+        <partecipazione>
+          <personaRef ref="davide_de_bardi"/>
+          <ruoloScenico>acrobata</ruoloScenico>
+          <personaggioScenico>nipote</personaggioScenico>
+          <periodoPresenza unita="anno">
+            <da>2017</da>
+            <a>2019</a>
+          </periodoPresenza>
+        </partecipazione>
+        <partecipazione>
+          <personaRef ref="giorgia_russo"/>
+          <ruoloScenico>acrobata</ruoloScenico>
+          <ruoloTecnico>costumista</ruoloTecnico>
+          <personaggioScenico>nonna</personaggioScenico>
+          <usoAttrezzi>
+            <attrezzoRef ref="corda_aerea_01"/>
+          </usoAttrezzi>
+          <periodoPresenza unita="anno">
+            <da>2017</da>
+            <a>2019</a>
+          </periodoPresenza>
+        </partecipazione>
+        <partecipazione>
+          <personaRef ref="rosario_amato"/>
+          <ruoloScenico>acrobata</ruoloScenico>
+          <personaggioScenico>cognato</personaggioScenico>
+          <usoAttrezzi>
+            <attrezzoRef ref="self_balancing_scooter_01"/>
+          </usoAttrezzi>
+          <periodoPresenza unita="anno">
+            <da>2017</da>
+            <a>2019</a>
+          </periodoPresenza>
+        </partecipazione>
+        <partecipazione>
+          <personaRef ref="marina_mezzogiorno_brown"/>
+          <ruoloScenico>acrobata</ruoloScenico>
+          <personaggioScenico>madre</personaggioScenico>
+          <usoAttrezzi>
+            <attrezzoRef ref="corda_aerea_01"/>
+          </usoAttrezzi>
+          <periodoPresenza unita="anno">
+            <da>2017</da>
+            <a>2019</a>
+          </periodoPresenza>
+        </partecipazione>
+        <partecipazione>
+          <personaRef ref="achille_zoni"/>
+          <ruoloScenico>musicista</ruoloScenico>
+          <usoStrumentiMusicali>
+            <strumentoMusicaleRef ref="chitarra_elettrica_01"/>
+            <strumentoMusicaleRef ref="ukulele_01"/>
+            <strumentoMusicaleRef ref="didgeridoo_01"/>
+          </usoStrumentiMusicali>
+          <periodoPresenza unita="anno">
+            <da>2017</da>
+            <a>2019</a>
+          </periodoPresenza>
+        </partecipazione>
+        <partecipazione>
+          <personaRef ref="pierpaolo_pontarollo"/>
+          <ruoloScenico>musicista</ruoloScenico>
+          <usoStrumentiMusicali>
+            <strumentoMusicaleRef ref="basso_01"/>
+          </usoStrumentiMusicali>
+          <periodoPresenza unita="anno">
+            <da>2017</da>
+            <a>2019</a>
+          </periodoPresenza>
+        </partecipazione>
+        <partecipazione>
+          <personaRef ref="giovanni_falvo"/>
+          <ruoloScenico>musicista</ruoloScenico>
+          <usoStrumentiMusicali>
+            <strumentoMusicaleRef ref="batteria_01"/>
+          </usoStrumentiMusicali>
+          <periodoPresenza unita="anno">
+            <da>2017</da>
+            <a>2019</a>
+          </periodoPresenza>
+        </partecipazione>
+        <partecipazione>
+          <personaRef ref="flavio_cortese"/>
+          <ruoloTecnico>tecnico audio</ruoloTecnico>
+          <usoImpianti>
+            <impiantoRef ref="aud_001"/>
+          </usoImpianti>
+          <periodoPresenza unita="anno">
+            <da>2017</da>
+            <a>2019</a>
+          </periodoPresenza>
+        </partecipazione>
+        <partecipazione>
+          <personaRef ref="andrea_avoledo"/>
+          <ruoloTecnico>tecnico luci</ruoloTecnico>
+          <usoImpianti>
+            <impiantoRef ref="luci_001"/>
+          </usoImpianti>
+          <periodoPresenza unita="anno">
+            <da>2017</da>
+            <a>2019</a>
+          </periodoPresenza>
+        </partecipazione>
+        <partecipazione>
+          <personaRef ref="annalisa_bonvicini"/>
+          <ruoloTecnico>costumista</ruoloTecnico>
+          <periodoPresenza unita="anno">
+            <da>2017</da>
+            <a>2019</a>
+          </periodoPresenza>
+        </partecipazione>
+      </partecipazioni>
+      <usoStrutture>
+        <strutturaRef ref="st_001"/>
+      </usoStrutture>
+      <usoImpianti>
+        <impiantoRef ref="aud_001"/>
+        <impiantoRef ref="luci_001"/>
+      </usoImpianti>
+      <impiegoOggettidiScena>
+        <oggettoDiScenaRef ref="divano_01"/>
+        <oggettoRef ref="tavolo_01"/>
+        <oggettoRef ref="sedia_01"/>
+        <oggettoRef ref="sedia_02"/>
+        <oggettoRef ref="sedia_03"/>
+      </impiegoOggettidiScena>
+    </spettacolo>
+  </spettacoli>
+</compagnia>

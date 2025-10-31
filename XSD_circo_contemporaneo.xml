@@ -1,0 +1,846 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="unqualified"
+           attributeFormDefault="unqualified">
+
+  <!-- ===================== Tipi di base ===================== -->
+  <xs:simpleType name="NonEmptyString">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="AnnoType">
+    <xs:restriction base="xs:gYear"/>
+  </xs:simpleType>
+
+  <xs:simpleType name="BoolType">
+    <xs:restriction base="xs:boolean"/>
+  </xs:simpleType>
+
+  <xs:simpleType name="CountryCode2">
+  <xs:restriction base="xs:string">
+    <xs:pattern value="[A-Z]{2}"/>
+  </xs:restriction>
+</xs:simpleType>
+
+<xs:simpleType name="PositiveDecimal">
+  <xs:restriction base="xs:decimal">
+    <xs:minExclusive value="0"/>
+  </xs:restriction>
+</xs:simpleType>
+
+
+  <!-- === Tipi complessi riusabili =================================== -->
+<xs:complexType name="CompetenzaType">
+  <xs:sequence>
+    <xs:any namespace="##targetNamespace"
+            processContents="lax"
+            minOccurs="0" maxOccurs="unbounded"/>
+  </xs:sequence>
+</xs:complexType>
+
+  <!-- ===================== Radice ===================== -->
+  <xs:element name="compagnia">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="infoCompagnia" type="InfoCompagniaType"/>
+        <xs:element name="persone" type="PersoneType"/>
+        <xs:element name="tecnica" type="TecnicaType" minOccurs="0"/>
+        <xs:element name="strumentiMusicali" type="StrumentiMusicaliType" minOccurs="0"/>
+        <xs:element name="spettacoli" type="SpettacoliType"/>
+      </xs:sequence>
+      <xs:attribute name="id" type="NonEmptyString" use="required"/>
+    </xs:complexType>
+
+    <!-- ====== Chiavi globali sui cataloghi ====== -->
+    <xs:key name="kPersona">
+      <xs:selector xpath="persone/persona"/>
+      <xs:field    xpath="@id"/>
+    </xs:key>
+
+    <xs:key name="kStruttura">
+      <xs:selector xpath="tecnica/strutture/struttura"/>
+      <xs:field    xpath="@id"/>
+    </xs:key>
+
+    <xs:key name="kAttrezzo">
+      <xs:selector xpath="tecnica/attrezzi/attrezzo"/>
+      <xs:field    xpath="@id"/>
+    </xs:key>
+
+    <xs:key name="kOggettoDiScena">
+      <xs:selector xpath="tecnica/scenografia/oggettoDiScena"/>
+      <xs:field    xpath="@id"/>
+    </xs:key>
+
+    <xs:key name="kStrumentoMusicale">
+      <xs:selector xpath="strumentiMusicali/strumento"/>
+      <xs:field    xpath="@id"/>
+    </xs:key>
+
+    <!-- ====== Riferimenti dagli spettacoli ====== -->
+    <xs:keyref name="krPersonaRef" refer="kPersona">
+      <xs:selector xpath="spettacoli/spettacolo/partecipazioni/partecipazione/personaRef"/>
+      <xs:field    xpath="@ref"/>
+    </xs:keyref>
+
+    <xs:keyref name="krStrutturaRef" refer="kStruttura">
+      <xs:selector xpath="spettacoli/spettacolo/usoStrutture/strutturaRef"/>
+      <xs:field    xpath="@ref"/>
+    </xs:keyref>
+
+    <xs:keyref name="krAttrezzoRef" refer="kAttrezzo">
+      <xs:selector xpath="spettacoli/spettacolo/partecipazioni/partecipazione/usoAttrezzi/attrezzoRef"/>
+      <xs:field    xpath="@ref"/>
+    </xs:keyref>
+
+    <xs:keyref name="krOggettoDiScenaRef" refer="kOggettoDiScena">
+      <xs:selector xpath="spettacoli/spettacolo/impiegoOggettidiScena/oggettoDiScenaRef"/>
+      <xs:field    xpath="@ref"/>
+    </xs:keyref>
+
+    <xs:keyref name="krStrumentoMusicaleRef" refer="kStrumentoMusicale">
+      <xs:selector xpath="spettacoli/spettacolo/partecipazioni/partecipazione/usoStrumentiMusicali/strumentoMusicaleRef"/>
+      <xs:field    xpath="@ref"/>
+    </xs:keyref>
+  </xs:element>
+
+<!-- ============= Info Compagnia =========== -->
+  <xs:complexType name="InfoCompagniaType">
+    <xs:sequence>
+      <xs:element name="anagrafica">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="nome" type="NonEmptyString"/>
+            <xs:element name="annoFondazione" type="AnnoType" minOccurs="0"/>
+            <xs:element name="codiceFiscale" type="NonEmptyString" minOccurs="0"/>
+            <xs:element name="partitaIva" type="NonEmptyString" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="sede" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="indirizzo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="via" type="NonEmptyString"/>
+                  <xs:element name="numeroCivico" type="NonEmptyString"/>
+                  <xs:element name="cap" type="NonEmptyString"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="citta" type="NonEmptyString"/>
+            <xs:element name="comune" type="NonEmptyString"/>
+            <xs:element name="provincia" type="NonEmptyString"/>
+            <xs:element name="nazione" type="NonEmptyString"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="contatti">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="email" type="NonEmptyString" minOccurs="0"/>
+            <xs:element name="telefono" minOccurs="0">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="prefisso" type="NonEmptyString"/>
+                  <xs:element name="numero" type="NonEmptyString"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="presenzaOnline" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="sitoWeb" type="NonEmptyString" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="socialMedia" minOccurs="0">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="instagram" type="NonEmptyString" minOccurs="0"/>
+                  <xs:element name="facebook"  type="NonEmptyString" minOccurs="0"/>
+                  <xs:element name="youTube"   type="NonEmptyString" minOccurs="0"/>
+                  <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax" namespace="##other"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax" namespace="##other"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax" namespace="##other"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ===================== persone ===================== -->
+  <xs:complexType name="PersoneType">
+    <xs:sequence>
+      <xs:element name="persona" type="PersonaType" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="PersonaType">
+    <xs:sequence>
+      <xs:element name="anagrafica">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="nome" type="NonEmptyString"/>
+            <xs:element name="cognome" type="NonEmptyString" minOccurs="0"/>
+            <xs:element name="soprannome" type="NonEmptyString" minOccurs="0"/>
+            <xs:element name="dataDiNascita" type="xs:string" minOccurs="0"/>
+            <xs:element name="luogoDiNascita" minOccurs="0">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="citta" type="NonEmptyString" minOccurs="0"/>
+                  <xs:element name="nazione" type="NonEmptyString" minOccurs="0"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="inAttivita" type="xs:boolean" minOccurs="0"/>
+            <xs:element name="paginaWeb" type="NonEmptyString" minOccurs="0"/>
+            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax" namespace="##other"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="formazioniArtistiche" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="formazione" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="livelloIstruzione"   type="NonEmptyString" minOccurs="0"/>
+                  <xs:element name="annoConseguimento"  type="xs:string"      minOccurs="0"/>
+                  <xs:element name="scuola"             type="NonEmptyString" minOccurs="0"/>
+                  <xs:element name="corso"              type="NonEmptyString" minOccurs="0"/>
+                  <xs:element name="nazione"            type="NonEmptyString" minOccurs="0"/>
+                  <xs:element name="tipoFormazione" type="NonEmptyString" minOccurs="0" maxOccurs="unbounded"/>
+                  <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax" namespace="##other"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="licenzeDiGuida" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="patente" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="tipoPatente" type="NonEmptyString"/>
+                  <xs:element name="attiva" type="BoolType"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="ruoli" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="ruolo" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="professione" type="NonEmptyString"/>
+                  <xs:element name="specialita" minOccurs="0">
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="tipoSpecialita" type="NonEmptyString" maxOccurs="unbounded"/>
+                        <xs:element name="attrezzi" minOccurs="0">
+                          <xs:complexType>
+                            <xs:sequence>
+                              <xs:element name="tipoAttrezzo" type="NonEmptyString" maxOccurs="unbounded"/>
+                            </xs:sequence>
+                          </xs:complexType>
+                        </xs:element>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="mansioni" minOccurs="0">
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="mansione" type="NonEmptyString" maxOccurs="unbounded"/>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax" namespace="##other"/>
+                </xs:sequence>
+                <xs:attribute name="classificazione" type="NonEmptyString" use="optional"/>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="altreCompetenze" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="lingue" minOccurs="0">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="lingua" minOccurs="0" maxOccurs="unbounded">
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="tipoLingua" type="NonEmptyString"/>
+                        <xs:element name="livelloConoscenza" type="NonEmptyString" minOccurs="0"/>
+                        <xs:element name="modalitaApprendimento" minOccurs="0">
+                          <xs:complexType>
+                            <xs:sequence>
+                              <xs:element name="tipoModalitaApprendimento" type="NonEmptyString" maxOccurs="unbounded"/>
+                            </xs:sequence>
+                          </xs:complexType>
+                        </xs:element>
+                        <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax" namespace="##other"/>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+
+            <xs:element name="attestati" minOccurs="0">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="attestato" minOccurs="0" maxOccurs="unbounded">
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="tipoAttestato" type="NonEmptyString"/>
+                        <xs:element name="annoConseguimento" type="xs:string" minOccurs="0"/>
+                        <xs:element name="attivo" type="BoolType" minOccurs="0"/>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+
+            <xs:element name="competenze" minOccurs="0">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="competenza" type="CompetenzaType" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+
+            <xs:element name="usoStrumentiMusicali" minOccurs="0">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="tipoStrumentoMusicale" type="NonEmptyString" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+
+
+            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax" namespace="##other"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="altreAffiliazioni" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="gruppi" minOccurs="0">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="gruppo" minOccurs="0" maxOccurs="unbounded">
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="tipoGruppo" type="NonEmptyString"/>
+                        <xs:element name="nome" type="NonEmptyString"/>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <!-- ===================== tecnica ===================== -->
+  <xs:complexType name="TecnicaType">
+    <xs:sequence>
+      <xs:element name="strutture" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="struttura" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="datiGenerali" minOccurs="0">
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="tipo"            type="NonEmptyString" minOccurs="0"/>
+                        <xs:element name="nome"            type="NonEmptyString" minOccurs="0"/>
+                        <xs:element name="annoProduzione"  type="AnnoType"       minOccurs="0"/>
+                        <xs:element name="annoAcquisto"    type="AnnoType"       minOccurs="0"/>
+
+                        <xs:element name="altriProprietari" minOccurs="0">
+                          <xs:complexType>
+                            <xs:sequence>
+                              <xs:element name="exProprietario" maxOccurs="unbounded">
+                                <xs:complexType>
+                                  <xs:sequence>
+                                    <xs:element name="nome"        type="NonEmptyString"/>
+                                    <xs:element name="nazionalita" type="CountryCode2"/>
+                                  </xs:sequence>
+                                </xs:complexType>
+                              </xs:element>
+                            </xs:sequence>
+                          </xs:complexType>
+                        </xs:element>
+
+                        <xs:element name="certificazioni" minOccurs="0">
+                          <xs:complexType>
+                            <xs:sequence>
+                              <xs:element name="certificazione" maxOccurs="unbounded">
+                                <xs:complexType>
+                                  <xs:sequence>
+                                    <xs:element name="tipoDocumento" type="NonEmptyString"/>
+                                    <xs:element name="validità"      type="xs:date"/>
+                                  </xs:sequence>
+                                  <xs:attribute name="tipo" type="NonEmptyString" use="optional"/>
+                                </xs:complexType>
+                              </xs:element>
+                            </xs:sequence>
+                          </xs:complexType>
+                        </xs:element>
+
+                        <xs:element name="numeroPosti" type="xs:positiveInteger" minOccurs="0"/>
+
+                        <xs:element name="usciteEmergenza" minOccurs="0">
+                          <xs:complexType>
+                            <xs:sequence>
+                              <xs:element name="quantita"      type="xs:positiveInteger"/>
+                              <xs:element name="coloreSfondo"  type="NonEmptyString"/>
+                              <xs:element name="illuminazione" type="BoolType"/>
+                            </xs:sequence>
+                          </xs:complexType>
+                        </xs:element>
+
+                        <xs:element name="colori" minOccurs="0">
+                          <xs:complexType>
+                            <xs:sequence>
+                              <xs:element name="colore" type="NonEmptyString" maxOccurs="unbounded"/>
+                            </xs:sequence>
+                          </xs:complexType>
+                        </xs:element>
+
+                        <xs:element name="formaPianta" type="NonEmptyString" minOccurs="0"/>
+
+                        <xs:element name="dimensioni" minOccurs="0">
+                          <xs:complexType>
+                            <xs:sequence> 
+                              <xs:element name="altezza" minOccurs="0">
+                                <xs:complexType>
+                                  <xs:simpleContent>
+                                    <xs:extension base="xs:decimal">
+                                      <xs:attribute name="unita" type="NonEmptyString" use="required"/>
+                                    </xs:extension>
+                                  </xs:simpleContent>
+                                </xs:complexType>
+                              </xs:element>
+
+                              <xs:element name="diametro" minOccurs="0">
+                                <xs:complexType>
+                                  <xs:simpleContent>
+                                    <xs:extension base="xs:decimal">
+                                      <xs:attribute name="unita" type="NonEmptyString" use="required"/>
+                                    </xs:extension>
+                                  </xs:simpleContent>
+                                </xs:complexType>
+                              </xs:element>
+
+                              <xs:element name="area" minOccurs="0">
+                                <xs:complexType>
+                                  <xs:simpleContent>
+                                    <xs:extension base="xs:decimal">
+                                      <xs:attribute name="unita" type="NonEmptyString" use="required"/>
+                                    </xs:extension>
+                                  </xs:simpleContent>
+                                </xs:complexType>
+                              </xs:element>
+                            </xs:sequence>
+                          </xs:complexType>
+                        </xs:element>
+
+
+                        <xs:element name="riscaldamento" type="BoolType" minOccurs="0"/>
+
+                        <xs:element name="montaggio" minOccurs="0">
+                          <xs:complexType>
+                            <xs:sequence>
+                              <xs:element name="durata" minOccurs="0">
+                                <xs:complexType>
+                                  <xs:simpleContent>
+                                    <xs:extension base="xs:positiveInteger">
+                                      <xs:attribute name="unita" type="NonEmptyString" use="required"/>
+                                    </xs:extension>
+                                  </xs:simpleContent>
+                                </xs:complexType>
+                              </xs:element>
+                              <xs:element name="fase" maxOccurs="unbounded">
+                                <xs:complexType>
+                                  <xs:sequence>
+                                    <xs:element name="ordine"   type="xs:positiveInteger"/>
+                                    <xs:element name="attivita"  type="NonEmptyString"/>
+                                  </xs:sequence>
+                                </xs:complexType>
+                              </xs:element>
+                            </xs:sequence>
+                          </xs:complexType>
+                        </xs:element>
+
+                        <xs:element name="smontaggioTotale" minOccurs="0">
+                          <xs:complexType>
+                            <xs:sequence>
+                              <xs:element name="durata">
+                                <xs:complexType>
+                                  <xs:simpleContent>
+                                    <xs:extension base="PositiveDecimal">
+                                      <xs:attribute name="unita" type="NonEmptyString" use="required"/>
+                                    </xs:extension>
+                                  </xs:simpleContent>
+                                </xs:complexType>
+                              </xs:element>
+                            </xs:sequence>
+                          </xs:complexType>
+                        </xs:element>
+
+                        <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax" namespace="##other"/>
+
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="componenti" minOccurs="0">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:any namespace="##any" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+                </xs:sequence>
+                <xs:attribute name="id" type="xs:ID" use="optional"/>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="impianti" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="impiantoAudio" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax" namespace="##any"/>
+                </xs:sequence>
+                <xs:attribute name="id" type="xs:ID" use="required"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="impiantoLuci" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax" namespace="##any"/>
+                </xs:sequence>
+                <xs:attribute name="id" type="xs:ID" use="required"/>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="effetti" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="apparecchio" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="nome" type="NonEmptyString"/>
+                  <xs:element name="tipo" type="NonEmptyString"/>
+                  <xs:element name="marca" type="NonEmptyString" minOccurs="0"/>
+                  <xs:element name="modello" type="NonEmptyString" minOccurs="0"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="scenografia" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="oggettoDiScena" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:choice>
+                    <xs:sequence>
+                      <xs:element name="nome" type="NonEmptyString"/>
+                      <xs:element name="tipo" type="NonEmptyString"/>
+                    </xs:sequence>
+                    <xs:sequence>
+                      <xs:element name="tipo" type="NonEmptyString"/>
+                      <xs:element name="nome" type="NonEmptyString"/>
+                    </xs:sequence>
+                  </xs:choice>
+
+                  <xs:element name="materiali" minOccurs="0">
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="materiale" type="NonEmptyString" minOccurs="1" maxOccurs="unbounded"/>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+
+                  <xs:element name="dimensioni" minOccurs="0">
+                    <xs:complexType>
+                      <xs:all>
+                        <xs:element name="larghezza" type="PositiveDecimal" minOccurs="0"/>
+                        <xs:element name="profondita" type="PositiveDecimal" minOccurs="0"/>
+                        <xs:element name="altezza"   type="PositiveDecimal" minOccurs="0"/>
+                        <xs:element name="lunghezza"   type="PositiveDecimal" minOccurs="0"/>
+                      </xs:all>
+                      <xs:attribute name="unita" type="NonEmptyString" use="optional"/>
+                    </xs:complexType>
+                  </xs:element>
+
+                  <xs:element name="uso" type="NonEmptyString" minOccurs="0"/>
+                </xs:sequence>
+                <xs:attribute name="id" type="xs:ID" use="optional"/>
+              </xs:complexType>
+            </xs:element>
+
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="attrezzi" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="attrezzo" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="nomeAttrezzo" type="NonEmptyString"/>
+
+                  <xs:element name="materiali" minOccurs="0">
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="materiale" type="NonEmptyString" minOccurs="1" maxOccurs="unbounded"/>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+
+                  <xs:element name="dimensioni" minOccurs="0">
+                    <xs:complexType>
+                      <xs:all>
+                        <xs:element name="larghezza"  type="PositiveDecimal" minOccurs="0"/>
+                        <xs:element name="profondita" type="PositiveDecimal" minOccurs="0"/>
+                        <xs:element name="altezza"    type="PositiveDecimal" minOccurs="0"/>
+                        <xs:element name="lunghezza"  type="PositiveDecimal" minOccurs="0"/>
+                        <xs:element name="diametro"   type="PositiveDecimal" minOccurs="0"/>
+                        <xs:element name="sezione"    type="PositiveDecimal" minOccurs="0"/>
+                      </xs:all>
+                      <xs:attribute name="unita" type="NonEmptyString" use="optional"/>
+                    </xs:complexType>
+                  </xs:element>
+
+                  <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax" namespace="##other"/>
+                </xs:sequence>
+
+                <xs:attribute name="id" type="xs:ID" use="required"/>
+              </xs:complexType>
+            </xs:element>
+
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax" namespace="##other"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ===================== strumenti musicali ===================== -->
+  <xs:complexType name="StrumentiMusicaliType">
+    <xs:sequence>
+      <xs:element name="strumento" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="nome" type="NonEmptyString" minOccurs="0"/>
+            <xs:element name="tipoStrumento" type="NonEmptyString" minOccurs="0"/>
+            <xs:element name="proprieta" type="NonEmptyString" minOccurs="0"/>
+          </xs:sequence>
+          <xs:attribute name="id" type="xs:ID" use="required"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ===================== spettacoli ===================== -->
+  <xs:complexType name="SpettacoliType">
+    <xs:sequence>
+      <xs:element name="spettacolo" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="nome" type="NonEmptyString"/>
+            <xs:element name="descrizione" type="xs:string" minOccurs="0"/>
+            <xs:element name="periodoProduzione" minOccurs="0">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="da" type="xs:string"/>
+                  <xs:element name="a"  type="xs:string"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="attivo" type="BoolType" minOccurs="0"/>
+            <xs:element name="numeroRepliche" type="xs:string" minOccurs="0"/>
+            <xs:element name="durata" minOccurs="0">
+              <xs:complexType>
+                <xs:simpleContent>
+                  <xs:extension base="xs:positiveInteger">
+                    <xs:attribute name="unita" type="NonEmptyString" use="optional"/>
+                  </xs:extension>
+                </xs:simpleContent>
+              </xs:complexType>
+            </xs:element>
+
+            <xs:element name="disciplineCircensi" minOccurs="0">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="tipoDisciplina" type="NonEmptyString" maxOccurs="unbounded"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+
+            <xs:element name="partecipazioni" minOccurs="0">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="partecipazione" minOccurs="0" maxOccurs="unbounded">
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="personaRef">
+                          <xs:complexType>
+                            <xs:attribute name="ref" type="xs:IDREF" use="required"/>
+                          </xs:complexType>
+                        </xs:element>
+                        <xs:element name="ruoloScenico" type="NonEmptyString" minOccurs="0"/>
+                        <xs:element name="ruoloTecnico" type="NonEmptyString" minOccurs="0"/>
+                        <xs:element name="personaggioScenico" type="NonEmptyString" minOccurs="0"/>
+
+                        <xs:element name="usoStrumentiMusicali" minOccurs="0">
+                          <xs:complexType>
+                            <xs:sequence>
+                              <xs:element name="strumentoMusicaleRef" minOccurs="0" maxOccurs="unbounded">
+                                <xs:complexType>
+                                  <xs:attribute name="ref" type="xs:IDREF" use="required"/>
+                                </xs:complexType>
+                              </xs:element>
+                              <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax" namespace="##other"/>
+                            </xs:sequence>
+                          </xs:complexType>
+                        </xs:element>
+
+                        <xs:element name="usoImpianti" minOccurs="0">
+                          <xs:complexType>
+                            <xs:sequence>
+                              <xs:element name="impiantoRef" minOccurs="0" maxOccurs="unbounded">
+                                <xs:complexType>
+                                  <xs:attribute name="ref" type="xs:IDREF" use="required"/>
+                                </xs:complexType>
+                              </xs:element>
+                            </xs:sequence>
+                          </xs:complexType>
+                        </xs:element>
+
+                        <xs:element name="usoAttrezzi" minOccurs="0">
+                          <xs:complexType>
+                            <xs:sequence>
+                              <xs:element name="attrezzoRef" minOccurs="0" maxOccurs="unbounded">
+                                <xs:complexType>
+                                  <xs:attribute name="ref" type="xs:IDREF" use="required"/>
+                                </xs:complexType>
+                              </xs:element>
+                            </xs:sequence>
+                          </xs:complexType>
+                        </xs:element>
+
+                        <xs:element name="periodoPresenza" minOccurs="0">
+                          <xs:complexType>
+                            <xs:sequence>
+                              <xs:element name="da" type="xs:string"/>
+                              <xs:element name="a"  type="xs:string"/>
+                            </xs:sequence>
+                            <xs:attribute name="unita" type="xs:string" use="optional"/>
+                          </xs:complexType>
+                        </xs:element>
+
+                        <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax" namespace="##other"/>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+
+            <xs:element name="usoStrutture" minOccurs="0">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="strutturaRef" minOccurs="0" maxOccurs="unbounded">
+                    <xs:complexType>
+                      <xs:attribute name="ref" type="xs:IDREF" use="required"/>
+                    </xs:complexType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+
+            <xs:element name="usoImpianti" minOccurs="0">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="impiantoRef" minOccurs="0" maxOccurs="unbounded">
+                    <xs:complexType>
+                      <xs:attribute name="ref" type="xs:IDREF" use="required"/>
+                    </xs:complexType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+
+            <xs:element name="impiegoOggettidiScena" minOccurs="0">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="oggettoDiScenaRef" minOccurs="0" maxOccurs="unbounded">
+                    <xs:complexType>
+                      <xs:attribute name="ref" type="xs:IDREF" use="required"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="oggettoRef" minOccurs="0" maxOccurs="unbounded">
+                    <xs:complexType>
+                      <xs:attribute name="ref" type="xs:IDREF" use="required"/>
+                    </xs:complexType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+
+            <xs:any minOccurs="0" maxOccurs="unbounded" processContents="lax" namespace="##other"/>
+          </xs:sequence>
+          <xs:attribute name="id" type="xs:ID" use="required"/>
+          <xs:attribute name="lang" type="xs:language" use="optional"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
